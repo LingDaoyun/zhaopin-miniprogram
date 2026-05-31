@@ -1,0 +1,104 @@
+<view class="job-detail" wx:if="{{job}}">
+  <!-- 职位头部 -->
+  <view class="detail-header card">
+    <view class="header-top">
+      <view class="header-left">
+        <text class="detail-title">{{job.title}}</text>
+        <text class="detail-salary salary">{{job.salary}}</text>
+        <text class="detail-salary-desc" wx:if="{{job.salaryDesc}}">· {{job.salaryDesc}}</text>
+      </view>
+      <view class="collect-btn" bindtap="onCollect">
+        <view class="collect-icon {{collected ? 'collected' : ''}}">
+          <view class="heart-left"></view>
+          <view class="heart-right"></view>
+        </view>
+        <text class="collect-text">{{collected ? '已收藏' : '收藏'}}</text>
+      </view>
+    </view>
+    <view class="detail-tags">
+      <text class="tag">{{job.city}}</text>
+      <text class="tag">{{job.experience}}</text>
+      <text class="tag">{{job.education}}</text>
+      <text class="tag tag-orange">{{job.type}}</text>
+    </view>
+    <view class="detail-address">
+      <view class="address-icon"></view>
+      <text class="address-text">{{job.district}} · {{job.address}}</text>
+    </view>
+  </view>
+
+  <!-- 招聘者信息 -->
+  <view class="recruiter-card card">
+    <view class="recruiter-left">
+      <view class="recruiter-avatar avatar-placeholder" style="width: 80rpx; height: 80rpx; font-size: 30rpx; background-color: #E8F4FD; color: #5B8FF9;">
+        {{job.recruiter.avatar}}
+      </view>
+      <view class="recruiter-info">
+        <text class="recruiter-name">{{job.recruiter.name}}</text>
+        <text class="recruiter-position">{{job.recruiter.position}} · {{job.company}}</text>
+        <text class="recruiter-active">{{job.recruiter.activeTime}}</text>
+      </view>
+    </view>
+    <view class="recruiter-chat" bindtap="onChat">
+      <text>立即沟通</text>
+    </view>
+  </view>
+
+  <!-- 职位描述 -->
+  <view class="section card">
+    <text class="section-title">职位描述</text>
+    <view class="section-content">
+      <text class="content-item" wx:for="{{job.description}}" wx:key="index">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 任职要求 -->
+  <view class="section card">
+    <text class="section-title">任职要求</text>
+    <view class="section-content">
+      <text class="content-item" wx:for="{{job.requirements}}" wx:key="index">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 福利待遇 -->
+  <view class="section card">
+    <text class="section-title">福利待遇</text>
+    <view class="benefits">
+      <text class="benefit-tag" wx:for="{{job.benefits}}" wx:key="index">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 公司信息 -->
+  <view class="company-card card">
+    <view class="company-header">
+      <view
+        class="company-logo avatar-placeholder"
+        style="width: 80rpx; height: 80rpx; font-size: 30rpx; background-color: {{job.companyLogo === '字节' ? '#5B8FF9' : job.companyLogo === '阿里' ? '#FF8C3A' : job.companyLogo === '美团' ? '#FFD700' : job.companyLogo === '红书' ? '#FF4D6A' : job.companyLogo === '百度' ? '#4E6EF2' : job.companyLogo === '京东' ? '#E4393C' : job.companyLogo === '腾讯' ? '#00C853' : '#FF6B35'}}"
+      >
+        {{job.companyLogo}}
+      </view>
+      <view class="company-info">
+        <text class="company-name">{{job.company}}</text>
+        <text class="company-desc">{{job.companyStage}} · {{job.companySize}}</text>
+        <text class="company-industry">{{job.companyIndustry}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bottom-left">
+      <view class="bottom-action" bindtap="onCollect">
+        <view class="bottom-icon {{collected ? 'active' : ''}}"></view>
+        <text>{{collected ? '已收藏' : '收藏'}}</text>
+      </view>
+      <view class="bottom-action">
+        <view class="bottom-icon share-icon"></view>
+        <text>分享</text>
+      </view>
+    </view>
+    <view class="apply-btn" bindtap="onApply">
+      <text class="apply-text">投递简历</text>
+    </view>
+  </view>
+</view>

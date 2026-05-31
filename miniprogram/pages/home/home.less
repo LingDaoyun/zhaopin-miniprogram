@@ -1,0 +1,386 @@
+.home-page {
+  padding-bottom: 140rpx;
+  min-height: 100vh;
+  background: #F6F6F6;
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: #00BEAE;
+}
+
+.city-selector {
+  display: flex;
+  align-items: center;
+  margin-right: 16rpx;
+  padding: 8rpx 0;
+}
+
+.city-text {
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.city-arrow {
+  width: 0;
+  height: 0;
+  border-left: 8rpx solid transparent;
+  border-right: 8rpx solid transparent;
+  border-top: 8rpx solid #FFFFFF;
+  margin-left: 6rpx;
+  margin-top: 4rpx;
+}
+
+.search-input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 36rpx;
+  padding: 14rpx 24rpx;
+}
+
+.search-icon {
+  position: relative;
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 12rpx;
+}
+
+.search-circle {
+  width: 18rpx;
+  height: 18rpx;
+  border: 3rpx solid #999999;
+  border-radius: 50%;
+}
+
+.search-handle {
+  width: 8rpx;
+  height: 3rpx;
+  background: #999999;
+  transform: rotate(45deg);
+  position: absolute;
+  right: 0;
+  bottom: 4rpx;
+}
+
+.search-placeholder {
+  color: #BBBBBB;
+  font-size: 26rpx;
+}
+
+/* 快捷入口 */
+.quick-entry {
+  display: flex;
+  justify-content: space-around;
+  padding: 24rpx 0;
+  background: #FFFFFF;
+  margin-bottom: 16rpx;
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quick-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  margin-bottom: 10rpx;
+}
+
+.qi-hot {
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+}
+
+.qi-new {
+  background: linear-gradient(135deg, #4FACFE, #00F2FE);
+}
+
+.qi-near {
+  background: linear-gradient(135deg, #43E97B, #38F9D7);
+}
+
+.qi-salary {
+  background: linear-gradient(135deg, #FA709A, #FEE140);
+}
+
+.quick-text {
+  font-size: 22rpx;
+  color: #666666;
+}
+
+/* 筛选栏 */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  padding: 20rpx 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 20rpx;
+  margin-right: 12rpx;
+}
+
+.filter-item.active {
+  color: #00BEAE;
+}
+
+.filter-text {
+  font-size: 26rpx;
+}
+
+.filter-arrow {
+  width: 0;
+  height: 0;
+  border-left: 8rpx solid transparent;
+  border-right: 8rpx solid transparent;
+  border-top: 8rpx solid #CCCCCC;
+  margin-left: 6rpx;
+  margin-top: 2rpx;
+  transition: transform 0.2s;
+}
+
+.filter-arrow.up {
+  transform: rotate(180deg);
+  border-top-color: #00BEAE;
+}
+
+/* 筛选面板 */
+.filter-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+}
+
+.filter-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.filter-content {
+  position: absolute;
+  top: 260rpx;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  padding: 16rpx 24rpx;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 16rpx;
+  border-bottom: 1rpx solid #F5F5F5;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.filter-option.selected {
+  color: #00BEAE;
+  font-weight: 600;
+}
+
+.filter-check {
+  width: 24rpx;
+  height: 14rpx;
+  border-left: 4rpx solid #00BEAE;
+  border-bottom: 4rpx solid #00BEAE;
+  transform: rotate(-45deg);
+}
+
+/* 推荐标题 */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx 12rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #222222;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 职位卡片 */
+.job-list {
+  padding: 0 24rpx;
+}
+
+.job-card {
+  margin-bottom: 16rpx;
+  transition: transform 0.1s;
+}
+
+.job-card:active {
+  transform: scale(0.99);
+}
+
+.job-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.job-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #222222;
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.job-salary {
+  font-size: 32rpx;
+  white-space: nowrap;
+}
+
+.job-tags {
+  margin-bottom: 20rpx;
+}
+
+.company-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4rpx;
+}
+
+.company-logo {
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.company-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.company-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.company-desc {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.recruiter-info {
+  display: flex;
+  align-items: center;
+}
+
+.recruiter-avatar {
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.recruiter-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.recruiter-name {
+  font-size: 26rpx;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.recruiter-time {
+  font-size: 22rpx;
+  color: #00BEAE;
+}
+
+.chat-btn {
+  padding: 12rpx 28rpx;
+  background: #00BEAE;
+  border-radius: 32rpx;
+}
+
+.chat-btn-text {
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999999;
+  margin-bottom: 30rpx;
+}
+
+.empty-btn {
+  padding: 16rpx 48rpx;
+  background: #00BEAE;
+  border-radius: 36rpx;
+  color: #FFFFFF;
+  font-size: 28rpx;
+}
+
+/* 回到顶部 */
+.back-top {
+  position: fixed;
+  right: 32rpx;
+  bottom: 200rpx;
+  width: 72rpx;
+  height: 72rpx;
+  background: #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.back-top-arrow {
+  width: 0;
+  height: 0;
+  border-left: 14rpx solid transparent;
+  border-right: 14rpx solid transparent;
+  border-bottom: 16rpx solid #666666;
+}

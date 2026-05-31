@@ -1,0 +1,124 @@
+<view class="home-page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="city-selector" bindtap="onChangeCity">
+      <text class="city-text">{{city}}</text>
+      <view class="city-arrow"></view>
+    </view>
+    <view class="search-input" bindtap="onSearch">
+      <view class="search-icon">
+        <view class="search-circle"></view>
+        <view class="search-handle"></view>
+      </view>
+      <text class="search-placeholder">搜索职位/公司/关键词</text>
+    </view>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view
+      class="filter-item {{activeFilter === index ? 'active' : ''}}"
+      wx:for="{{filterLabels}}"
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="onFilterTap"
+    >
+      <text class="filter-text">{{item}}</text>
+      <view class="filter-arrow {{activeFilter === index ? 'up' : ''}}"></view>
+    </view>
+  </view>
+
+  <!-- 筛选面板 -->
+  <view class="filter-panel" wx:if="{{showFilter}}">
+    <view class="filter-mask" bindtap="resetFilters"></view>
+    <view class="filter-content">
+      <view
+        class="filter-option {{selectedFilters[filterType] === index ? 'selected' : ''}}"
+        wx:for="{{filterOptions[filterType]}}"
+        wx:key="index"
+        data-type="{{filterType}}"
+        data-index="{{index}}"
+        bindtap="onFilterSelect"
+      >
+        <text>{{item}}</text>
+        <view class="filter-check" wx:if="{{selectedFilters[filterType] === index}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐标题 -->
+  <view class="section-header">
+    <text class="section-title">为你推荐</text>
+    <text class="section-more">查看全部</text>
+  </view>
+
+  <!-- 职位列表 -->
+  <view class="job-list">
+    <view
+      class="job-card card"
+      wx:for="{{jobs}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onJobTap"
+    >
+      <!-- 职位头部：标题 + 薪资 -->
+      <view class="job-header">
+        <text class="job-title ellipsis">{{item.title}}</text>
+        <text class="job-salary salary">{{item.salary}}</text>
+      </view>
+
+      <!-- 标签 -->
+      <view class="job-tags">
+        <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+      </view>
+
+      <!-- 公司信息 -->
+      <view class="company-info">
+        <view
+          class="company-logo avatar-placeholder"
+          style="width: 56rpx; height: 56rpx; font-size: 22rpx; background-color: {{item.companyLogo === '字节' ? '#5B8FF9' : item.companyLogo === '阿里' ? '#FF8C3A' : item.companyLogo === '美团' ? '#FFD700' : item.companyLogo === '红书' ? '#FF4D6A' : item.companyLogo === '百度' ? '#4E6EF2' : item.companyLogo === '京东' ? '#E4393C' : item.companyLogo === '腾讯' ? '#00C853' : '#FF6B35'}}"
+        >
+          {{item.companyLogo}}
+        </view>
+        <view class="company-detail">
+          <text class="company-name">{{item.company}}</text>
+          <text class="company-desc">{{item.companyStage}} · {{item.companySize}} · {{item.companyIndustry}}</text>
+        </view>
+      </view>
+
+      <!-- 分割线 -->
+      <view class="divider"></view>
+
+      <!-- 招聘者信息 -->
+      <view class="recruiter-info">
+        <view
+          class="recruiter-avatar avatar-placeholder"
+          style="width: 60rpx; height: 60rpx; font-size: 24rpx; background-color: #E8F4FD; color: #5B8FF9;"
+        >
+          {{item.recruiter.avatar}}
+        </view>
+        <view class="recruiter-detail">
+          <text class="recruiter-name">{{item.recruiter.name}} · {{item.recruiter.position}}</text>
+          <text class="recruiter-time">{{item.recruiter.activeTime}}</text>
+        </view>
+        <view class="chat-btn">
+          <text class="chat-btn-text">立即沟通</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{jobs.length === 0}}">
+    <view class="empty-icon">📭</view>
+    <text class="empty-text">暂无匹配的职位</text>
+    <view class="empty-btn" bindtap="resetFilters">
+      <text>重置筛选条件</text>
+    </view>
+  </view>
+
+  <!-- 回到顶部 -->
+  <view class="back-top" wx:if="{{showBackTop}}" bindtap="scrollToTop">
+    <view class="back-top-arrow"></view>
+  </view>
+</view>

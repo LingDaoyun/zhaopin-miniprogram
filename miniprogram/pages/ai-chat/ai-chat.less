@@ -1,0 +1,443 @@
+.ai-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #F8F9FE;
+}
+
+/* ===== 导航栏 ===== */
+.nav-bar {
+  background: linear-gradient(135deg, #7C3AED, #6366F1, #3B82F6);
+  padding-bottom: 20rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.nav-bar::after {
+  content: '';
+  position: absolute;
+  bottom: -20rpx;
+  left: 0;
+  right: 0;
+  height: 20rpx;
+  background: linear-gradient(to bottom, rgba(99, 102, 241, 0.08), transparent);
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 32rpx;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.nav-ai-icon {
+  margin-right: 16rpx;
+}
+
+.nav-orb {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2rpx solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.nav-orb::after {
+  content: '';
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 12rpx rgba(255, 255, 255, 0.6);
+}
+
+.nav-title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-title {
+  color: #FFFFFF;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.nav-status {
+  display: flex;
+  align-items: center;
+  margin-top: 4rpx;
+}
+
+.status-pulse {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #4ADE80;
+  margin-right: 8rpx;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); }
+  50% { box-shadow: 0 0 0 6rpx rgba(74, 222, 128, 0); }
+}
+
+.status-label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 22rpx;
+}
+
+/* ===== 聊天区域 ===== */
+.chat-area {
+  flex: 1;
+  padding: 20rpx 24rpx 0;
+  overflow-y: auto;
+}
+
+.date-divider {
+  text-align: center;
+  margin: 20rpx 0;
+}
+
+.date-text {
+  font-size: 22rpx;
+  color: #BBBBBB;
+  background: #F8F9FE;
+  padding: 4rpx 20rpx;
+  border-radius: 12rpx;
+}
+
+/* ===== 消息通用 ===== */
+.msg-wrap {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 28rpx;
+}
+
+.msg-user {
+  justify-content: flex-end;
+}
+
+.msg-ai {
+  justify-content: flex-start;
+}
+
+/* AI头像 */
+.ai-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #A855F7, #6366F1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 12rpx rgba(99, 102, 241, 0.3);
+}
+
+.ai-avatar-inner {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-avatar-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 10rpx rgba(255, 255, 255, 0.8);
+}
+
+/* 用户头像 */
+.user-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #00BEAE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.user-avatar-text {
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+/* ===== 气泡 ===== */
+.msg-bubble {
+  max-width: 520rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 24rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+.ai-bubble {
+  background: #FFFFFF;
+  color: #333333;
+  border-top-left-radius: 8rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.ai-bubble-content {
+  display: block;
+}
+
+/* ===== AI消息体（气泡+卡片） ===== */
+.ai-msg-body {
+  display: flex;
+  flex-direction: column;
+  max-width: 540rpx;
+}
+
+/* ===== 岗位推荐卡片 ===== */
+.job-cards {
+  margin-top: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.job-card-item {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  border: 1rpx solid #F0EDF9;
+  box-shadow: 0 2rpx 12rpx rgba(99, 102, 241, 0.06);
+  transition: transform 0.15s;
+}
+
+.job-card-item:active {
+  transform: scale(0.98);
+  border-color: #C4B5FD;
+}
+
+.job-card-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.job-card-logo {
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.job-card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.job-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4rpx;
+}
+
+.job-card-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #222222;
+}
+
+.job-card-salary {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #FE6A46;
+  white-space: nowrap;
+  margin-left: 16rpx;
+}
+
+.job-card-company {
+  font-size: 24rpx;
+  color: #888888;
+}
+
+.job-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-bottom: 14rpx;
+}
+
+.job-card-tag {
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  background: #F5F3FF;
+  color: #7C3AED;
+  border-radius: 6rpx;
+}
+
+.job-card-action {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.job-card-btn {
+  font-size: 24rpx;
+  color: #6366F1;
+  font-weight: 600;
+  padding: 6rpx 0;
+}
+
+.user-bubble {
+  background: linear-gradient(135deg, #7C3AED, #6366F1);
+  color: #FFFFFF;
+  border-top-right-radius: 8rpx;
+  box-shadow: 0 4rpx 16rpx rgba(99, 102, 241, 0.3);
+}
+
+/* ===== 打字动画 ===== */
+.typing-bubble {
+  padding: 28rpx 36rpx;
+}
+
+.typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.typing-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #C4B5FD;
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-12rpx); opacity: 1; }
+}
+
+/* ===== 快捷建议 ===== */
+.suggestions {
+  padding: 16rpx 0;
+  background: #F8F9FE;
+}
+
+.suggestions-scroll {
+  white-space: nowrap;
+}
+
+.suggestion-list {
+  display: inline-flex;
+  padding: 0 24rpx;
+  gap: 16rpx;
+}
+
+.suggestion-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 14rpx 24rpx;
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  border: 1rpx solid #E9E5F5;
+  box-shadow: 0 2rpx 8rpx rgba(99, 102, 241, 0.06);
+  transition: all 0.2s;
+}
+
+.suggestion-chip:active {
+  transform: scale(0.96);
+  border-color: #C4B5FD;
+}
+
+.chip-icon {
+  font-size: 28rpx;
+  margin-right: 10rpx;
+}
+
+.chip-text {
+  font-size: 24rpx;
+  color: #555555;
+  white-space: nowrap;
+}
+
+/* ===== 输入栏 ===== */
+.input-bar {
+  background: #FFFFFF;
+  border-top: 1rpx solid #F0EDF9;
+  padding: 16rpx 24rpx 0;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.input-inner {
+  flex: 1;
+  background: #F5F3FF;
+  border-radius: 36rpx;
+  padding: 4rpx 8rpx;
+  border: 1rpx solid #EDE9FE;
+  transition: border-color 0.2s;
+}
+
+.input-inner:focus-within {
+  border-color: #A78BFA;
+}
+
+.chat-input {
+  padding: 14rpx 20rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.send-btn {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  background: #E5E7EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+
+.send-active {
+  background: linear-gradient(135deg, #A855F7, #6366F1);
+  box-shadow: 0 4rpx 16rpx rgba(99, 102, 241, 0.4);
+}
+
+.send-arrow {
+  width: 0;
+  height: 0;
+  border-left: 14rpx solid #FFFFFF;
+  border-top: 10rpx solid transparent;
+  border-bottom: 10rpx solid transparent;
+  margin-left: 4rpx;
+}
+
+.send-btn:not(.send-active) .send-arrow {
+  border-left-color: #9CA3AF;
+}
+
+.input-safe {
+  height: env(safe-area-inset-bottom);
+}

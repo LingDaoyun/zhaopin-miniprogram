@@ -1,0 +1,310 @@
+.job-detail {
+  padding: 16rpx 24rpx 160rpx;
+  background: #F6F6F6;
+  min-height: 100vh;
+}
+
+/* 头部 */
+.detail-header {
+  padding: 32rpx;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.header-left {
+  flex: 1;
+}
+
+.detail-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 12rpx;
+}
+
+.detail-salary {
+  font-size: 40rpx;
+  margin-right: 8rpx;
+}
+
+.detail-salary-desc {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.collect-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8rpx 16rpx;
+}
+
+.collect-icon {
+  display: flex;
+  margin-bottom: 6rpx;
+}
+
+.heart-left, .heart-right {
+  width: 16rpx;
+  height: 16rpx;
+  background: #CCCCCC;
+  border-radius: 50% 50% 0 0;
+}
+
+.heart-right {
+  transform: translateX(-6rpx) rotate(45deg);
+  transform-origin: bottom right;
+}
+
+.heart-left {
+  transform: translateX(6rpx) rotate(-45deg);
+  transform-origin: bottom left;
+}
+
+.collected .heart-left, .collected .heart-right {
+  background: #FF4D6A;
+}
+
+.collect-text {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 20rpx;
+}
+
+.detail-address {
+  display: flex;
+  align-items: center;
+}
+
+.address-icon {
+  width: 24rpx;
+  height: 24rpx;
+  border: 3rpx solid #999999;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  margin-right: 10rpx;
+}
+
+.address-text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+/* 招聘者 */
+.recruiter-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+}
+
+.recruiter-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.recruiter-avatar {
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.recruiter-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.recruiter-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 4rpx;
+}
+
+.recruiter-position {
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 4rpx;
+}
+
+.recruiter-active {
+  font-size: 22rpx;
+  color: #00BEAE;
+}
+
+.recruiter-chat {
+  padding: 14rpx 32rpx;
+  background: #00BEAE;
+  border-radius: 32rpx;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+/* 内容区 */
+.section {
+  padding: 32rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 20rpx;
+}
+
+.section-content {
+  padding-left: 8rpx;
+}
+
+.content-item {
+  display: block;
+  font-size: 28rpx;
+  color: #444444;
+  line-height: 1.8;
+  padding-left: 20rpx;
+  position: relative;
+  margin-bottom: 4rpx;
+}
+
+.content-item::before {
+  content: '';
+  display: inline-block;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #CCCCCC;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.benefits {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.benefit-tag {
+  display: inline-block;
+  padding: 8rpx 24rpx;
+  background: #F0FAF9;
+  color: #00BEAE;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  margin-right: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+/* 公司卡片 */
+.company-card {
+  padding: 32rpx;
+}
+
+.company-header {
+  display: flex;
+  align-items: center;
+}
+
+.company-logo {
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.company-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.company-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 8rpx;
+}
+
+.company-desc {
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 4rpx;
+}
+
+.company-industry {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+/* 底部栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 1rpx solid #F0F0F0;
+  z-index: 100;
+}
+
+.bottom-left {
+  display: flex;
+  margin-right: 24rpx;
+}
+
+.bottom-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8rpx 24rpx;
+  font-size: 20rpx;
+  color: #666666;
+}
+
+.bottom-icon {
+  width: 36rpx;
+  height: 36rpx;
+  border: 3rpx solid #999999;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  margin-bottom: 4rpx;
+}
+
+.bottom-icon.active {
+  border-color: #FF4D6A;
+  background: #FF4D6A;
+}
+
+.share-icon {
+  border: 3rpx solid #999999;
+  border-radius: 0;
+  position: relative;
+}
+
+.apply-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #00D4C8, #00BEAE);
+  border-radius: 44rpx;
+  padding: 22rpx 0;
+  text-align: center;
+}
+
+.apply-text {
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 600;
+}

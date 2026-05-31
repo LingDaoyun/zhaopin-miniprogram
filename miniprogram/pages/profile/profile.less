@@ -1,0 +1,268 @@
+.profile-page {
+  min-height: 100vh;
+  background: #F6F6F6;
+  padding-bottom: 140rpx;
+}
+
+/* 头部 */
+.profile-header {
+  background: #FFFFFF;
+  padding: 0 32rpx 28rpx;
+  margin-bottom: 16rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200rpx;
+  background: linear-gradient(135deg, #00D4C8, #00BEAE);
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  padding-top: 120rpx;
+  position: relative;
+}
+
+.profile-avatar {
+  margin-right: 24rpx;
+  flex-shrink: 0;
+  border: 4rpx solid #FFFFFF;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.profile-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-name {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 8rpx;
+}
+
+.profile-status {
+  display: flex;
+  align-items: center;
+}
+
+.status-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #00BEAE;
+  margin-right: 8rpx;
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #00BEAE;
+}
+
+.edit-btn {
+  padding: 12rpx 32rpx;
+  border: 2rpx solid #00BEAE;
+  border-radius: 32rpx;
+}
+
+.edit-text {
+  color: #00BEAE;
+  font-size: 26rpx;
+}
+
+.profile-tags {
+  display: flex;
+  margin-top: 20rpx;
+  gap: 12rpx;
+}
+
+.profile-tag {
+  padding: 6rpx 20rpx;
+  background: #F0FAF9;
+  color: #00BEAE;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+/* 统计栏 */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 28rpx 0;
+  margin: 16rpx 24rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 6rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background: #F0F0F0;
+}
+
+/* 功能菜单 */
+.menu-section {
+  padding: 0 24rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+  margin-bottom: 2rpx;
+  border-radius: 0;
+}
+
+.menu-item:first-child {
+  border-radius: 16rpx 16rpx 0 0;
+}
+
+.menu-item:last-child {
+  border-radius: 0 0 16rpx 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.menu-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 4rpx;
+}
+
+.menu-desc {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.menu-arrow {
+  width: 16rpx;
+  height: 16rpx;
+  border-top: 3rpx solid #CCCCCC;
+  border-right: 3rpx solid #CCCCCC;
+  transform: rotate(45deg);
+}
+
+/* 简历进度 */
+.resume-progress {
+  margin: 16rpx 24rpx;
+  padding: 28rpx;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.progress-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.progress-percent {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #00BEAE;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: #F0F0F0;
+  border-radius: 6rpx;
+  overflow: hidden;
+  margin-bottom: 12rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00D4C8, #00BEAE);
+  border-radius: 6rpx;
+  transition: width 0.3s;
+}
+
+.progress-tip {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+/* 设置 */
+.settings-section {
+  padding: 0 24rpx;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+  margin-bottom: 2rpx;
+  border-radius: 0;
+}
+
+.setting-item:first-child {
+  border-radius: 16rpx 16rpx 0 0;
+}
+
+.setting-item:last-child {
+  border-radius: 0 0 16rpx 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.setting-left {
+  display: flex;
+  align-items: center;
+}
+
+.setting-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.setting-title {
+  font-size: 30rpx;
+  color: #333333;
+}

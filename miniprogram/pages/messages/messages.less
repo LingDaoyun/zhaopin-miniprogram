@@ -1,0 +1,215 @@
+.messages-page {
+  min-height: 100vh;
+  background: #F6F6F6;
+  padding-bottom: 140rpx;
+}
+
+/* Tab切换 */
+.msg-tabs {
+  display: flex;
+  background: #FFFFFF;
+  padding: 0 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.msg-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0 16rpx;
+  font-size: 30rpx;
+  color: #999999;
+  position: relative;
+}
+
+.msg-tab.active {
+  color: #222222;
+  font-weight: 600;
+}
+
+.tab-indicator {
+  width: 48rpx;
+  height: 6rpx;
+  background: #00BEAE;
+  border-radius: 3rpx;
+  margin-top: 8rpx;
+}
+
+/* 聊天列表 */
+.chat-list {
+  padding: 0 24rpx;
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  margin-bottom: 2rpx;
+  border-radius: 0;
+}
+
+.chat-item:first-child {
+  border-radius: 16rpx 16rpx 0 0;
+}
+
+.chat-item:last-child {
+  border-radius: 0 0 16rpx 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.chat-left {
+  position: relative;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.chat-avatar {
+  border-radius: 50%;
+}
+
+.unread-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20rpx;
+  height: 20rpx;
+  background: #FF4D4F;
+  border-radius: 50%;
+  border: 3rpx solid #FFFFFF;
+}
+
+.chat-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6rpx;
+}
+
+.chat-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.chat-time {
+  font-size: 22rpx;
+  color: #BBBBBB;
+}
+
+.chat-company {
+  font-size: 24rpx;
+  color: #00BEAE;
+  margin-bottom: 6rpx;
+}
+
+.chat-msg {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 空状态 */
+.empty-chat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+/* 通知列表 */
+.notice-list {
+  padding: 0 24rpx;
+}
+
+.notice-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 24rpx 28rpx;
+  margin-bottom: 2rpx;
+  border-radius: 0;
+}
+
+.notice-item:first-child {
+  border-radius: 16rpx 16rpx 0 0;
+}
+
+.notice-item:last-child {
+  border-radius: 0 0 16rpx 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.notice-icon-wrap {
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.notice-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}
+
+.ni-view {
+  background: #E8F4FD;
+}
+
+.ni-recommend {
+  background: #FFF5EE;
+}
+
+.ni-interview {
+  background: #F0FAF9;
+}
+
+.ni-system {
+  background: #F5F0FF;
+}
+
+.notice-content {
+  flex: 1;
+}
+
+.notice-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.notice-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222222;
+}
+
+.notice-time {
+  font-size: 22rpx;
+  color: #BBBBBB;
+}
+
+.notice-desc {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.6;
+}

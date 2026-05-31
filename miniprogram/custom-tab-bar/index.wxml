@@ -1,0 +1,44 @@
+<view class="tab-bar">
+  <view
+    class="tab-item {{selected === index ? 'active' : ''}} {{index === 2 ? 'tab-ai' : ''}}"
+    wx:for="{{list}}"
+    wx:key="index"
+    data-index="{{index}}"
+    bindtap="switchTab"
+  >
+    <!-- Home icon -->
+    <view class="icon-wrap" wx:if="{{index === 0}}">
+      <view class="icon-home">
+        <view class="home-roof"></view>
+        <view class="home-body"></view>
+      </view>
+    </view>
+    <!-- Message icon -->
+    <view class="icon-wrap" wx:if="{{index === 1}}">
+      <view class="icon-msg">
+        <view class="msg-bubble"></view>
+      </view>
+      <view class="badge" wx:if="{{unread > 0}}">{{unread > 99 ? '99+' : unread}}</view>
+    </view>
+    <!-- AI icon - trendy gradient -->
+    <view class="icon-wrap icon-wrap-ai" wx:if="{{index === 2}}">
+      <view class="ai-orb {{selected === 2 ? 'ai-orb-active' : ''}}">
+        <view class="ai-orb-ring"></view>
+        <view class="ai-sparkle ai-sparkle-1"></view>
+        <view class="ai-sparkle ai-sparkle-2"></view>
+        <view class="ai-sparkle ai-sparkle-3"></view>
+        <view class="ai-core">
+          <view class="ai-core-dot"></view>
+        </view>
+      </view>
+    </view>
+    <!-- Profile icon -->
+    <view class="icon-wrap" wx:if="{{index === 3}}">
+      <view class="icon-profile">
+        <view class="profile-head"></view>
+        <view class="profile-shoulder"></view>
+      </view>
+    </view>
+    <text class="tab-text {{index === 2 ? 'tab-text-ai' : ''}}">{{item.text}}</text>
+  </view>
+</view>

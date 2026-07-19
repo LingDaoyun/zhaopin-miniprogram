@@ -22,7 +22,7 @@ export function buildJobGreeting(jobTitle?: string): string {
 }
 
 export function buildJobConversationStartPayload(
-  jobId: string | number,
+  jobId: string,
   jobTitle?: string
 ): JobConversationStartPayload {
   return {

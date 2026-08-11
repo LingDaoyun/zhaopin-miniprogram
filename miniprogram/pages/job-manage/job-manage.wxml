@@ -1,0 +1,117 @@
+<view class="job-manage-page">
+  <view class="page-hero">
+    <view>
+      <text class="hero-title">岗位管理</text>
+      <text class="hero-desc">{{companyName}} · 看看哪些岗位在招，哪些还在审核。</text>
+    </view>
+    <view class="hero-action" bindtap="onPublishTap">发岗位</view>
+  </view>
+
+  <view class="filter-bar">
+    <view
+      class="filter-chip {{activeFilterIndex === index ? 'active' : ''}}"
+      wx:for="{{filters}}"
+      wx:key="value"
+      data-index="{{index}}"
+      bindtap="onFilterTap"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <view class="loading-card card" wx:if="{{loading && jobs.length === 0}}">
+    <text>正在加载</text>
+  </view>
+
+  <view class="empty-card card" wx:if="{{!loading && jobs.length === 0}}">
+    <text class="empty-title">还没有岗位</text>
+    <text class="empty-desc">先发布一个岗位，审核通过后就会出现在首页。</text>
+    <view class="empty-action" bindtap="onPublishTap">发布职位</view>
+  </view>
+
+  <view class="job-card card" wx:for="{{jobs}}" wx:key="id">
+    <view class="job-top">
+      <view class="job-main">
+        <text class="job-title">{{item.title}}</text>
+        <text class="job-meta">{{item.area}} · {{item.headCount}}</text>
+      </view>
+      <text class="status-pill status-{{item.statusTone}}">{{item.statusText}}</text>
+    </view>
+    <view class="salary-line">{{item.salary}}</view>
+    <view class="refresh-line" wx:if="{{item.status === 'PUBLISHED'}}">{{item.refreshText}}</view>
+    <view class="refresh-info" wx:if="{{item.status === 'PUBLISHED'}}">
+      <text>{{item.topExpireText}}</text>
+      <text>{{item.refreshQuotaText}}</text>
+    </view>
+    <view class="remark-line" wx:if="{{item.reviewRemark}}">{{item.reasonLabel}}：{{item.reviewRemark}}</view>
+    <view class="job-bottom">
+      <text class="time-text">{{item.createdAt}}</text>
+      <view class="actions">
+        <button
+          class="plain-action"
+          wx:if="{{item.status === 'DRAFT'}}"
+          data-id="{{item.id}}"
+          bindtap="onWithdrawTap"
+        >
+          撤回
+        </button>
+        <button
+          class="plain-action"
+          wx:if="{{item.status === 'PUBLISHED'}}"
+          data-id="{{item.id}}"
+          bindtap="onRefreshTap"
+        >
+          刷新
+        </button>
+        <button
+          class="plain-action"
+          wx:if="{{item.status === 'PUBLISHED'}}"
+          data-id="{{item.id}}"
+          bindtap="onCloseTap"
+        >
+          下架
+        </button>
+        <button
+          class="primary-action"
+          wx:if="{{item.status === 'REJECTED'}}"
+          data-id="{{item.id}}"
+          bindtap="onEditRejectedTap"
+        >
+          修改后提交
+        </button>
+        <button
+          class="plain-action"
+          wx:if="{{item.isRecruiterClosed}}"
+          data-id="{{item.id}}"
+          bindtap="onEditClosedTap"
+        >
+          修改
+        </button>
+        <button
+          class="primary-action"
+          wx:if="{{item.isRecruiterClosed}}"
+          data-id="{{item.id}}"
+          bindtap="onReopenTap"
+        >
+          重新上架
+        </button>
+        <button
+          class="primary-action"
+          wx:if="{{item.isAdminClosed}}"
+          data-id="{{item.id}}"
+          bindtap="onAppealTap"
+        >
+          申诉上架
+        </button>
+        <button
+          class="danger-action"
+          wx:if="{{item.canDelete}}"
+          data-id="{{item.id}}"
+          bindtap="onDeleteTap"
+        >
+          删除
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

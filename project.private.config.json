@@ -1,11 +1,11 @@
 {
   "libVersion": "2.32.3",
-  "projectname": "miniprogram-1",
+  "projectname": "miniprogram",
   "setting": {
-    "urlCheck": true,
+    "urlCheck": false,
     "coverView": false,
     "lazyloadPlaceholderEnable": false,
-    "skylineRenderEnable": true,
+    "skylineRenderEnable": false,
     "preloadBackgroundData": false,
     "autoAudits": false,
     "useApiHook": true,
@@ -17,5 +17,32 @@
     "bigPackageSizeSupport": false,
     "checkInvalidKey": true,
     "ignoreDevUnusedFiles": true
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "招聘效果",
+          "pathName": "pages/recruitment-stats/recruitment-stats",
+          "query": "",
+          "scene": null,
+          "launchMode": "default"
+        },
+        {
+          "name": "发布岗位",
+          "pathName": "pages/job-publish/job-publish",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "岗位管理",
+          "pathName": "pages/job-manage/job-manage",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        }
+      ]
+    }
   }
 }

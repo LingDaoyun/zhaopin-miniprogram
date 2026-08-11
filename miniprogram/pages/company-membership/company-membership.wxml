@@ -1,0 +1,107 @@
+<view class="membership-page">
+  <view class="membership-header">
+    <view class="company-heading">
+      <text class="company-caption">当前招聘公司</text>
+      <text class="company-name">{{companyName}}</text>
+    </view>
+    <view class="status-badge status-{{summary.statusTone}}">{{summary.statusText}}</view>
+  </view>
+
+  <view class="missing-panel" wx:if="{{missingCompany}}">
+    <view class="missing-icon">企</view>
+    <text class="missing-title">还没有选择公司</text>
+    <text class="missing-desc">先选择要招聘的公司，再查看会员状态和开通套餐。</text>
+    <button class="primary-btn" bindtap="onChooseCompanyTap">去选择公司</button>
+  </view>
+
+  <block wx:else>
+    <view class="loading-panel" wx:if="{{loading}}">
+      <view class="loading-line loading-line-main"></view>
+      <view class="loading-line loading-line-sub"></view>
+      <text class="loading-text">正在读取会员信息</text>
+    </view>
+
+    <view class="summary-panel">
+      <view class="summary-head">
+        <text class="panel-caption">当前权益</text>
+        <text class="summary-title">{{summary.statusText}}</text>
+        <text class="summary-tip">{{summary.primaryTip}}</text>
+      </view>
+      <view class="summary-grid">
+        <view class="summary-item">
+          <text class="summary-value">{{summary.resumeQuotaText}}</text>
+          <text class="summary-label">简历查看额度</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-value">{{summary.jobLimitText}}</text>
+          <text class="summary-label">岗位名额</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-value">{{summary.refreshText}}</text>
+          <text class="summary-label">刷新置顶</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-value">{{summary.contactText}}</text>
+          <text class="summary-label">联系方式</text>
+        </view>
+      </view>
+      <button wx:if="{{loadFailed}}" class="secondary-btn" bindtap="onReloadTap">重新加载</button>
+    </view>
+
+    <view class="benefit-panel">
+      <view class="panel-heading">
+        <text class="panel-title">会员权益</text>
+        <text class="panel-subtitle">绑定公司后，老板和招聘员共同使用</text>
+      </view>
+      <view class="benefit-row" wx:for="{{benefits}}" wx:key="title">
+        <view class="benefit-check">✓</view>
+        <view class="benefit-copy">
+          <text class="benefit-title">{{item.title}}</text>
+          <text class="benefit-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="plan-panel">
+      <view class="panel-heading">
+        <text class="panel-title">选择套餐</text>
+        <text class="panel-subtitle">申请提交后由后台完成授权</text>
+      </view>
+      <picker
+        mode="selector"
+        range="{{planLabels}}"
+        value="{{selectedPlanIndex}}"
+        bindchange="onPlanPickerChange"
+      >
+        <view class="plan-selector">
+          <view class="plan-main">
+            <view class="plan-title-row">
+              <text class="plan-title">{{selectedPlan.label}}</text>
+              <text class="plan-hot" wx:if="{{selectedPlan.highlight}}">常用</text>
+            </view>
+            <text class="plan-desc">{{selectedPlan.period}} · {{selectedPlan.desc}}</text>
+          </view>
+          <view class="plan-action">
+            <text>更换套餐</text>
+            <view class="plan-arrow"></view>
+          </view>
+        </view>
+      </picker>
+    </view>
+
+    <view class="submit-panel">
+      <view class="submit-copy">
+        <text class="submit-title">提交会员申请</text>
+        <text class="submit-desc">管理员会在会员管理中为当前公司授权。</text>
+      </view>
+      <button
+        class="primary-btn submit-btn"
+        loading="{{submitting}}"
+        disabled="{{submitting}}"
+        bindtap="onSubmitPlanTap"
+      >
+        {{submitting ? '正在提交' : (summary.statusTone === 'active' ? '提交续费申请' : '提交开通申请')}}
+      </button>
+    </view>
+  </block>
+</view>

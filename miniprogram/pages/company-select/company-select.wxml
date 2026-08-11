@@ -1,0 +1,98 @@
+<view class="company-select-page">
+  <view class="loading-panel" wx:if="{{loading}}">
+    <view class="loading-logo"></view>
+    <view class="loading-content">
+      <view class="loading-line loading-line-title"></view>
+      <view class="loading-line loading-line-desc"></view>
+    </view>
+    <text class="loading-text">正在读取公司</text>
+  </view>
+
+  <view class="company-list" wx:elif="{{companies.length}}">
+    <view
+      class="company-card {{item.verificationStatus === 'APPROVED' ? 'company-card-active' : 'company-card-disabled'}}"
+      wx:for="{{companies}}"
+      wx:key="id"
+      data-index="{{index}}"
+      bindtap="onCompanyTap"
+    >
+      <view class="company-summary">
+        <view class="company-logo">
+          <image wx:if="{{item.logoUrl}}" src="{{item.logoUrl}}" mode="aspectFill"></image>
+          <text wx:else>企</text>
+        </view>
+
+        <view class="company-main">
+          <text class="company-name">{{item.shortName || item.name}}</text>
+          <view class="company-address-row">
+            <view class="address-pin"></view>
+            <text class="company-address">{{item.address || '地址待完善'}}</text>
+          </view>
+        </view>
+
+        <view class="company-entry">
+          <view class="company-status {{item.verificationStatus === 'APPROVED' ? 'status-approved' : item.verificationStatus === 'REJECTED' ? 'status-rejected' : 'status-pending'}}">
+            {{item.verificationStatus === 'APPROVED' ? '已审核' : item.verificationStatus === 'REJECTED' ? '未通过' : '审核中'}}
+          </view>
+          <view class="company-arrow" wx:if="{{item.verificationStatus === 'APPROVED'}}"></view>
+        </view>
+      </view>
+
+      <view class="company-meta">
+        <text class="meta-item meta-role">{{item.role === 'HR' ? '招聘员' : '老板'}}</text>
+        <text class="meta-divider">·</text>
+        <text class="meta-item {{item.membership && item.membership.activeMember ? 'meta-member' : ''}}">{{item.membership && item.membership.activeMember ? '会员企业' : '免费版'}}</text>
+        <text class="meta-divider">·</text>
+        <text class="meta-item meta-scale">{{item.scale || '规模待填'}}</text>
+      </view>
+
+      <view class="company-alert {{item.verificationStatus === 'REJECTED' ? 'company-alert-rejected' : ''}}" wx:if="{{item.verificationStatus !== 'APPROVED'}}">
+        <view class="alert-mark">!</view>
+        <text class="company-state-note">
+          {{item.verificationStatus === 'REJECTED' ? (item.rejectReason || '请修改资料后重新提交') : '当前公司正在审核中，暂时不能选择登录'}}
+        </text>
+      </view>
+
+      <view class="company-action-bar">
+        <button class="membership-btn" data-index="{{index}}" catchtap="onMembershipTap">
+          {{item.membership && item.membership.activeMember ? '查看会员' : '开通会员'}}
+        </button>
+        <button
+          wx:if="{{item.verificationStatus === 'REJECTED' && item.role === 'COMPANY_OWNER'}}"
+          class="resubmit-btn"
+          data-index="{{index}}"
+          catchtap="onResubmitTap"
+        >
+          修改后重新提交
+        </button>
+      </view>
+    </view>
+
+    <view wx:if="{{canRegisterCompany}}" class="register-entry" bindtap="onRegisterTap">
+      <view class="register-icon">
+        <view class="plus-horizontal"></view>
+        <view class="plus-vertical"></view>
+      </view>
+      <view class="register-main">
+        <text class="register-title">{{registerTitle}}</text>
+        <text class="register-desc">{{registerDesc}}</text>
+      </view>
+      <view class="company-arrow"></view>
+    </view>
+  </view>
+
+  <view class="empty-panel" wx:else>
+    <view class="empty-icon">
+      <view class="empty-building">
+        <view class="empty-window"></view>
+        <view class="empty-window"></view>
+        <view class="empty-door"></view>
+      </view>
+    </view>
+    <text class="empty-title">{{emptyTitle}}</text>
+    <text class="empty-desc">{{emptyDesc}}</text>
+    <button wx:if="{{loadFailed}}" class="reload-btn" bindtap="onReloadTap">重新加载</button>
+    <button wx:if="{{canRegisterCompany}}" class="register-btn" bindtap="onRegisterTap">登记公司信息</button>
+    <view wx:else class="back-link" bindtap="onBackProfileTap">先回工作台</view>
+  </view>
+</view>

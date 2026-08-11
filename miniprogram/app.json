@@ -1,35 +1,51 @@
 {
   "pages": [
     "pages/home/home",
+    "pages/jobs/jobs",
+    "pages/square/square",
+    "pages/square-post-detail/square-post-detail",
     "pages/job-detail/job-detail",
+    "pages/job-favorites/job-favorites",
+    "pages/candidate-contact-history/candidate-contact-history",
+    "pages/application-detail/application-detail",
+    "pages/notification-detail/notification-detail",
+    "pages/applications/applications",
     "pages/messages/messages",
-    "pages/ai-chat/ai-chat",
-    "pages/profile/profile"
+    "pages/profile/profile",
+    "pages/feedback/feedback",
+    "pages/company-select/company-select",
+    "pages/company-membership/company-membership",
+    "pages/company-register/company-register",
+    "pages/job-publish/job-publish",
+    "pages/job-manage/job-manage",
+    "pages/job-viewers/job-viewers",
+    "pages/recruitment-stats/recruitment-stats",
+    "pages/recruiter-members/recruiter-members"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#00BEAE",
-    "navigationBarTitleText": "直聘",
+    "navigationBarBackgroundColor": "#1994ff",
+    "navigationBarTitleText": "家门口好工作",
     "navigationBarTextStyle": "white",
-    "backgroundColor": "#F6F6F6"
+    "backgroundColor": "#FFF7E8"
   },
   "tabBar": {
     "custom": true,
-    "color": "#999999",
-    "selectedColor": "#00BEAE",
+    "color": "#8A8F8A",
+    "selectedColor": "#1994ff",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [
       {
-        "pagePath": "pages/home/home",
+        "pagePath": "pages/jobs/jobs",
         "text": "首页"
       },
       {
-        "pagePath": "pages/messages/messages",
-        "text": "消息"
+        "pagePath": "pages/square/square",
+        "text": "广场"
       },
       {
-        "pagePath": "pages/ai-chat/ai-chat",
-        "text": "AI助手"
+        "pagePath": "pages/messages/messages",
+        "text": "通知"
       },
       {
         "pagePath": "pages/profile/profile",

@@ -1,0 +1,104 @@
+<view class="job-publish-page">
+  <view class="publish-header">
+    <text class="publish-title">{{pageTitle}}</text>
+    <text class="publish-company">{{companyName}}</text>
+  </view>
+
+  <view class="form-section">
+    <text class="section-title">基本信息</text>
+    <view class="field">
+      <text class="field-label">职位名称</text>
+      <input class="field-input" placeholder="例如：普工、收银员、货车司机" value="{{form.title}}" data-field="title" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="field-label">部门/门店</text>
+      <input class="field-input" placeholder="例如：生产车间、一店" value="{{form.department}}" data-field="department" bindinput="onInput" />
+    </view>
+    <view class="field-row">
+      <picker class="field half" range="{{jobTypeOptions}}" value="{{form.jobTypeIndex}}" data-field="jobTypeIndex" bindchange="onPickerChange">
+        <text class="field-label">工作类型</text>
+        <view class="select-value">{{jobTypeOptions[form.jobTypeIndex]}}</view>
+      </picker>
+      <view class="field half">
+        <text class="field-label">招聘人数</text>
+        <input class="field-input" type="number" value="{{form.headCount}}" data-field="headCount" bindinput="onInput" />
+      </view>
+    </view>
+    <picker class="field" range="{{salaryLabels}}" value="{{form.salaryIndex}}" data-field="salaryIndex" bindchange="onPickerChange">
+      <text class="field-label">工资范围</text>
+      <view class="select-value salary-value">{{salaryLabels[form.salaryIndex]}}</view>
+    </picker>
+  </view>
+
+  <view class="form-section">
+    <text class="section-title">工作地点</text>
+    <picker class="field" range="{{regionLabels}}" value="{{regionIndex}}" data-field="region" bindchange="onPickerChange">
+      <text class="field-label">工作地区</text>
+      <view class="select-value">{{regionIndex >= 0 ? regionLabels[regionIndex] : '请选择县区'}}</view>
+    </picker>
+    <view class="field">
+      <text class="field-label">详细地址</text>
+      <input class="field-input" placeholder="乡镇、街道、门牌号" value="{{form.address}}" data-field="address" bindinput="onInput" />
+    </view>
+    <view class="field-row">
+      <picker class="field half" range="{{experienceOptions}}" value="{{form.experienceIndex}}" data-field="experienceIndex" bindchange="onPickerChange">
+        <text class="field-label">经验</text>
+        <view class="select-value">{{experienceOptions[form.experienceIndex]}}</view>
+      </picker>
+      <picker class="field half" range="{{educationOptions}}" value="{{form.educationIndex}}" data-field="educationIndex" bindchange="onPickerChange">
+        <text class="field-label">学历</text>
+        <view class="select-value">{{educationOptions[form.educationIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <text class="section-title">联系与特色</text>
+    <view class="field-row">
+      <view class="field half">
+        <text class="field-label">联系人</text>
+        <input class="field-input" placeholder="例如：王经理" value="{{form.contactName}}" data-field="contactName" bindinput="onInput" />
+      </view>
+      <view class="field half">
+        <text class="field-label">联系电话</text>
+        <input class="field-input" type="number" placeholder="手机号" value="{{form.contactPhone}}" data-field="contactPhone" bindinput="onInput" />
+      </view>
+    </view>
+    <view class="field feature-field">
+      <text class="field-label">岗位特色</text>
+      <input class="field-input" placeholder="可直接输入，多个特色用逗号分隔" value="{{form.tags}}" data-field="tags" bindinput="onInput" />
+      <view class="feature-tags" wx:if="{{featureTagOptions.length > 0}}">
+        <view
+          class="feature-chip {{form.tags.indexOf(item) >= 0 ? 'active' : ''}}"
+          wx:for="{{featureTagOptions}}"
+          wx:key="*this"
+          data-tag="{{item}}"
+          bindtap="onFeatureTagTap"
+        >{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-section details-section">
+    <view class="field details-field">
+      <view class="field-heading">
+        <text class="section-title details-title">岗位详情</text>
+        <text class="field-count {{form.jobDetails.length > 800 ? 'over-limit' : ''}}">{{form.jobDetails.length}}/800</text>
+      </view>
+      <textarea
+        class="field-textarea details-textarea"
+        maxlength="800"
+        placeholder="{{jobDetailsPlaceholder}}"
+        value="{{form.jobDetails}}"
+        data-field="jobDetails"
+        bindinput="onInput"
+      ></textarea>
+    </view>
+  </view>
+
+  <view class="submit-bar">
+    <button class="submit-btn" loading="{{loading}}" disabled="{{loading}}" bindtap="onSubmit">
+      {{loading ? '正在提交' : submitText}}
+    </button>
+  </view>
+</view>

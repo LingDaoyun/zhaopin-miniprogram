@@ -1,0 +1,18 @@
+<view class="notification-detail-page">
+  <view class="detail-loading" wx:if="{{loading}}">正在加载通知</view>
+
+  <view class="detail-state" wx:if="{{!loading && !notice}}">
+    <text>{{errorMessage}}</text>
+    <text class="detail-retry" wx:if="{{errorMessage !== '没有找到这条通知'}}" bindtap="onRetryTap">重试</text>
+  </view>
+
+  <view class="detail-card" wx:if="{{!loading && notice}}">
+    <view class="detail-title-line">
+      <text class="unread-label" wx:if="{{!notice.read}}">未读</text>
+      <text class="detail-title">{{notice.title}}</text>
+    </view>
+    <text class="detail-meta" wx:if="{{notice.publisherName}}">{{notice.publisherName}} · {{notice.displayTime}}</text>
+    <text class="detail-meta" wx:else>{{notice.displayTime}}</text>
+    <text class="detail-content">{{notice.content}}</text>
+  </view>
+</view>

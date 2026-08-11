@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>家门口好工作 - BOSS 风视觉样例</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: #e9eef5;
+      color: #122033;
+    }
+
+    .stage {
+      min-height: 100vh;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .phone {
+      width: min(430px, 100%);
+      margin: 0 auto;
+      border-radius: 38px;
+      overflow: hidden;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 90px rgba(15, 23, 42, .16);
+    }
+
+    .light {
+      --bg: #f5f8fb;
+      --panel: #ffffff;
+      --text: #111827;
+      --muted: #667085;
+      --soft: #eef4f7;
+      --line: rgba(15, 23, 42, .08);
+      --accent: #16c784;
+      --accent-ink: #0b8f65;
+      --salary: #ff6b1a;
+      --deep: #0f172a;
+    }
+
+    .dark {
+      --bg: #08111f;
+      --panel: #111c2f;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --soft: #172338;
+      --line: rgba(255, 255, 255, .08);
+      --accent: #25d989;
+      --accent-ink: #7df8bf;
+      --salary: #ffae55;
+      --deep: #dbeafe;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .42);
+    }
+
+    .status {
+      height: 34px;
+      padding: 10px 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .hero {
+      position: relative;
+      padding: 22px 20px 18px;
+      background:
+        radial-gradient(circle at 86% 8%, rgba(22, 199, 132, .26), transparent 120px),
+        linear-gradient(180deg, rgba(22, 199, 132, .12), rgba(22, 199, 132, 0));
+    }
+
+    .dark .hero {
+      background:
+        radial-gradient(circle at 86% 8%, rgba(37, 217, 137, .28), transparent 130px),
+        linear-gradient(180deg, rgba(37, 217, 137, .12), rgba(37, 217, 137, 0));
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .title {
+      margin: 20px 0 8px;
+      color: var(--text);
+      font-size: 34px;
+      line-height: 1.04;
+      letter-spacing: -1.6px;
+      font-weight: 950;
+    }
+
+    .subtitle {
+      max-width: 320px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .search {
+      margin-top: 18px;
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .search span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .search b {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      position: relative;
+      display: inline-block;
+    }
+
+    .search b::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 2px;
+      right: -5px;
+      bottom: -2px;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow: hidden;
+      padding-top: 14px;
+    }
+
+    .filter {
+      flex: none;
+      padding: 7px 11px;
+      border-radius: 999px;
+      color: var(--deep);
+      background: color-mix(in srgb, var(--panel) 76%, var(--accent));
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .content {
+      padding: 18px 20px 24px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      color: var(--text);
+      font-size: 21px;
+      letter-spacing: -.5px;
+      font-weight: 950;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .vip {
+      margin-bottom: 14px;
+      padding: 13px 14px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: linear-gradient(135deg, rgba(22, 199, 132, .13), rgba(15, 23, 42, .04));
+      border: 1px solid var(--line);
+    }
+
+    .vip strong {
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .vip div {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .vip h3 {
+      margin: 0 0 4px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 950;
+    }
+
+    .vip p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .job {
+      padding: 18px;
+      border-radius: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .job + .job {
+      margin-top: 12px;
+    }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .job-name {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 22px;
+      line-height: 1.1;
+      font-weight: 950;
+    }
+
+    .salary {
+      color: var(--salary);
+      font-size: 20px;
+      line-height: 1.1;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .company {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 10px;
+      color: var(--accent-ink);
+      background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .detail-card {
+      margin-top: 14px;
+      padding: 15px;
+      border-radius: 18px;
+      background: var(--soft);
+      border: 1px dashed var(--line);
+    }
+
+    .detail-card h4 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 950;
+    }
+
+    .detail-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .bottom {
+      display: flex;
+      gap: 10px;
+      padding: 0 20px 22px;
+    }
+
+    .ghost,
+    .primary {
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 950;
+    }
+
+    .ghost {
+      width: 96px;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .primary {
+      flex: 1;
+      color: #fff;
+      background: var(--accent);
+    }
+
+    .caption {
+      margin: 14px auto 0;
+      width: min(430px, 100%);
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 960px) {
+      .stage {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section>
+      <div class="phone light">
+        <div class="status"><span>18:03</span><span>5G 100%</span></div>
+        <div class="hero">
+          <span class="label">方案 A · 白底扁平</span>
+          <h1 class="title">附近岗位，直接看重点。</h1>
+          <p class="subtitle">清爽白底、强薪资、公司名下沉，像 BOSS 直聘那种效率感，但更适合县域招聘。</p>
+          <div class="search"><b></b><span>搜索职位/公司/关键词</span></div>
+          <div class="filters">
+            <span class="filter">永城市</span>
+            <span class="filter">全职</span>
+            <span class="filter">包吃</span>
+            <span class="filter">薪资优先</span>
+          </div>
+        </div>
+        <div class="content">
+          <div class="vip">
+            <strong>VIP TOP</strong>
+            <div>
+              <h3>货车司机</h3>
+              <p>车辆维修 · 5000-8000/月</p>
+            </div>
+          </div>
+          <div class="section-head">
+            <h2>为你推荐</h2>
+            <p>就近找活更方便</p>
+          </div>
+          <article class="job">
+            <div class="job-top">
+              <div>
+                <h3 class="job-name">货车司机</h3>
+                <div class="company">车辆维修 · 招 1 人 · 生产一部</div>
+              </div>
+              <div class="salary">5000-8000/月</div>
+            </div>
+            <div class="tags">
+              <span class="tag">全职</span>
+              <span class="tag">包吃</span>
+              <span class="tag">就近分配</span>
+            </div>
+            <div class="detail-card">
+              <h4>职位描述与任职要求</h4>
+              <p>负责货车运输和日常配送，要求会开车，能稳定到岗。</p>
+            </div>
+          </article>
+        </div>
+        <div class="bottom">
+          <div class="ghost">收藏</div>
+          <div class="primary">立即沟通</div>
+        </div>
+      </div>
+      <p class="caption">推荐：更像招聘工具，信息密度高，适合现在的小程序直接落地。</p>
+    </section>
+
+    <section>
+      <div class="phone dark">
+        <div class="status"><span>18:03</span><span>5G 100%</span></div>
+        <div class="hero">
+          <span class="label">方案 B · 深色科技感</span>
+          <h1 class="title">本地招聘，也可以很利落。</h1>
+          <p class="subtitle">深蓝黑底、霓虹绿强调，平台感更强，视觉更“科技”，但县域用户可能会觉得略重。</p>
+          <div class="search"><b></b><span>搜索职位/公司/关键词</span></div>
+          <div class="filters">
+            <span class="filter">永城市</span>
+            <span class="filter">全职</span>
+            <span class="filter">包吃</span>
+            <span class="filter">薪资优先</span>
+          </div>
+        </div>
+        <div class="content">
+          <div class="vip">
+            <strong>VIP TOP</strong>
+            <div>
+              <h3>货车司机</h3>
+              <p>车辆维修 · 5000-8000/月</p>
+            </div>
+          </div>
+          <div class="section-head">
+            <h2>为你推荐</h2>
+            <p>更快筛岗位</p>
+          </div>
+          <article class="job">
+            <div class="job-top">
+              <div>
+                <h3 class="job-name">货车司机</h3>
+                <div class="company">车辆维修 · 招 1 人 · 生产一部</div>
+              </div>
+              <div class="salary">5000-8000/月</div>
+            </div>
+            <div class="tags">
+              <span class="tag">全职</span>
+              <span class="tag">包吃</span>
+              <span class="tag">就近分配</span>
+            </div>
+            <div class="detail-card">
+              <h4>职位描述与任职要求</h4>
+              <p>负责货车运输和日常配送，要求会开车，能稳定到岗。</p>
+            </div>
+          </article>
+        </div>
+        <div class="bottom">
+          <div class="ghost">收藏</div>
+          <div class="primary">立即沟通</div>
+        </div>
+      </div>
+      <p class="caption">备选：科技感更强，但整体气质更冷，后续落地要控制文字对比。</p>
+    </section>
+  </main>
+</body>
+</html>

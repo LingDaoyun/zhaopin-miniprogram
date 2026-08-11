@@ -1,0 +1,148 @@
+.contact-history-page {
+  min-height: 100vh;
+  padding: 24rpx 28rpx 60rpx;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(88, 185, 255, 0.34), transparent 240rpx),
+    linear-gradient(180deg, #aee5ff 0%, #eff7ff 34%, #ffffff 100%);
+}
+
+.contact-item {
+  margin-bottom: 16rpx;
+  padding: 24rpx;
+  border: 1rpx solid #b9dbf5;
+  border-radius: 20rpx;
+  background: #ffffff;
+}
+
+.contact-item.disabled {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.contact-top,
+.contact-person-row {
+  display: flex;
+  align-items: center;
+}
+
+.contact-main,
+.contact-person {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.job-title {
+  overflow: hidden;
+  color: #122033;
+  font-size: 32rpx;
+  font-weight: 950;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.company-name,
+.contact-time {
+  margin-top: 7rpx;
+  color: #71869a;
+  font-size: 23rpx;
+}
+
+.status-text {
+  flex-shrink: 0;
+  margin-left: 18rpx;
+  padding: 6rpx 11rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 850;
+}
+
+.status-text.available {
+  background: rgba(11, 143, 101, 0.1);
+  color: #0b8f65;
+}
+
+.status-text.offline {
+  background: #eef2f6;
+  color: #748294;
+}
+
+.contact-person-row {
+  margin-top: 20rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #e2edf6;
+}
+
+.contact-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58rpx;
+  height: 58rpx;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+  border-radius: 13rpx;
+  background: rgba(25, 148, 255, 0.1);
+  color: #1994ff;
+  font-size: 23rpx;
+  font-weight: 900;
+}
+
+.contact-name {
+  color: #263b50;
+  font-size: 26rpx;
+  font-weight: 850;
+}
+
+.call-button {
+  width: 92rpx;
+  height: 54rpx;
+  margin: 0 0 0 14rpx;
+  padding: 0;
+  border-radius: 12rpx;
+  background: #1994ff;
+  color: #ffffff;
+  font-size: 23rpx;
+  font-weight: 850;
+  line-height: 54rpx;
+}
+
+.call-button::after {
+  border: 0;
+}
+
+.loading-state,
+.empty-state {
+  padding: 120rpx 30rpx;
+  color: #71869a;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.empty-mark {
+  width: 84rpx;
+  height: 68rpx;
+  margin-bottom: 22rpx;
+  border: 4rpx solid rgba(25, 148, 255, 0.25);
+  border-radius: 16rpx;
+  background: #ffffff;
+}
+
+.empty-title {
+  color: #122033;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.empty-desc {
+  margin-top: 10rpx;
+  color: #71869a;
+  font-size: 24rpx;
+  line-height: 1.5;
+}

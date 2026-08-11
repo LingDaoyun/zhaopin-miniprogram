@@ -1,0 +1,221 @@
+<view class="home-page">
+  <view class="hero">
+    <view class="search-bar">
+      <view class="search-input">
+        <view class="search-icon">
+          <view class="search-circle"></view>
+          <view class="search-handle"></view>
+        </view>
+        <input
+          class="search-field"
+          value="{{searchKeyword}}"
+          placeholder="搜索职位/公司/关键词"
+          placeholder-class="search-placeholder"
+          confirm-type="search"
+          bindinput="onSearchInput"
+          bindconfirm="onSearchConfirm"
+        />
+        <view class="search-clear" wx:if="{{searchKeyword}}" catchtap="onSearchClear">×</view>
+      </view>
+    </view>
+
+    <picker
+      wx:if="{{candidateLoggedIn}}"
+      class="expectation-picker"
+      mode="selector"
+      range="{{expectationPositionOptions}}"
+      value="{{expectationPositionIndex}}"
+      disabled="{{expectationSaving}}"
+      bindchange="onExpectationPickerChange"
+    >
+      <view class="expectation-strip">
+        <view class="expectation-main">
+          <text class="expectation-label">求职期望</text>
+          <text class="expectation-value">{{recommendationKeyword ? expectationTitle : '添加后优先推荐'}}</text>
+        </view>
+        <text class="expectation-summary">{{expectationSummary}}</text>
+        <view class="expectation-action">
+          <text>{{expectationSaving ? '保存中' : expectationActionText}}</text>
+          <view class="expectation-arrow"></view>
+        </view>
+      </view>
+    </picker>
+    <button
+      wx:else
+      class="expectation-strip expectation-login-button"
+      data-action="expectation"
+      open-type="getPhoneNumber"
+      bindgetphonenumber="onProtectedWechatPhoneLogin"
+      loading="{{candidateLoginLoading}}"
+      disabled="{{candidateLoginLoading}}"
+      hover-class="none"
+    >
+      <view class="expectation-main">
+        <text class="expectation-label">求职期望</text>
+        <text class="expectation-value">添加后优先推荐</text>
+      </view>
+      <text class="expectation-summary">微信手机号登录后即可修改</text>
+      <view class="expectation-action">
+        <text>立即添加</text>
+        <view class="expectation-arrow"></view>
+      </view>
+    </button>
+  </view>
+
+  <view class="vip-section" wx:if="{{vipLoaded}}">
+    <view class="vip-list" wx:if="{{vipJobs.length > 0}}">
+      <view
+        class="vip-job"
+        wx:for="{{vipJobs}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onJobTap"
+      >
+        <view class="vip-left">
+          <view class="vip-mark">置顶</view>
+          <view class="vip-main">
+            <text class="vip-job-title">{{item.title}}</text>
+            <view class="vip-tags" wx:if="{{item.vipTags && item.vipTags.length}}">
+              <text class="vip-tag" wx:for="{{item.vipTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="vip-side">
+          <text class="vip-salary">{{item.salary}}</text>
+          <view class="vip-meta">
+            <text class="vip-location">{{item.vipLocationText}}</text>
+            <text class="vip-meta-separator">·</text>
+            <text class="vip-job-company">{{item.company}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="vip-empty" wx:else>
+      <text class="vip-empty-title">暂无会员置顶岗位</text>
+      <text class="vip-empty-desc">刷新置顶后的在招岗位，会优先展示在这里。</text>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">推荐职位</text>
+    <text class="section-more">{{recommendationKeyword ? '优先推荐：' + recommendationKeyword : '就近找活更方便'}}</text>
+  </view>
+
+  <view class="rank-tabs">
+    <view class="rank-sort-group">
+      <view
+        class="rank-tab {{sortMode === 'COMPREHENSIVE' ? 'active' : ''}}"
+        data-sort-mode="COMPREHENSIVE"
+        bindtap="onSortTap"
+      >综合</view>
+      <view
+        class="rank-tab {{sortMode === 'LATEST' ? 'active' : ''}}"
+        data-sort-mode="LATEST"
+        bindtap="onSortTap"
+      >最近</view>
+    </view>
+    <view class="rank-filter-group">
+      <view class="rank-city {{showRegionPanel ? 'active' : ''}}" bindtap="onRegionTap">
+        <text class="rank-city-value">{{city}}</text>
+        <view class="rank-arrow gray"></view>
+      </view>
+      <view
+        class="rank-filter {{showFilter && activeFilter === index ? 'active' : ''}}"
+        wx:for="{{filterLabels}}"
+        wx:key="*this"
+        data-index="{{index}}"
+        bindtap="onFilterTap"
+      >
+        <text>{{item}}</text>
+        <view class="rank-arrow gray"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="filter-panel" wx:if="{{showFilter || showRegionPanel}}">
+    <view class="filter-content">
+      <block wx:if="{{showRegionPanel}}">
+        <view
+          class="filter-option {{item.code === selectedRegionCode ? 'selected' : ''}}"
+          wx:for="{{regionOptions}}"
+          wx:key="code"
+          data-index="{{index}}"
+          bindtap="onRegionSelect"
+        >
+          <text>{{item.label}}</text>
+          <view class="filter-check" wx:if="{{item.code === selectedRegionCode}}"></view>
+        </view>
+      </block>
+      <block wx:else>
+        <view
+          class="filter-option {{activeFilterValue === index ? 'selected' : ''}}"
+          wx:for="{{activeFilterOptions}}"
+          wx:key="index"
+          data-index="{{index}}"
+          bindtap="onFilterSelect"
+        >
+          <text>{{item}}</text>
+          <view class="filter-check" wx:if="{{activeFilterValue === index}}"></view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="job-list">
+    <view
+      class="job-card"
+      wx:for="{{jobs}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onJobTap"
+    >
+      <view class="job-header">
+        <text class="job-title">{{item.title}}</text>
+        <text class="job-salary">{{item.salary}}</text>
+      </view>
+
+      <text class="company-name">{{item.company}}</text>
+
+      <view class="job-tags" wx:if="{{item.tags && item.tags.length}}">
+        <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+      </view>
+
+      <view class="job-card-foot">
+        <view class="recruiter-info">
+          <view class="recruiter-avatar">{{isLoggedIn ? item.recruiter.avatar : '登'}}</view>
+          <view class="recruiter-detail">
+            <text class="recruiter-name">{{isLoggedIn ? item.recruiter.name + ' · ' + item.recruiter.position : '登录后查看招聘方'}}</text>
+            <text class="recruiter-time">{{isLoggedIn ? item.recruiter.activeTime : '登录后查看招聘电话'}}</text>
+          </view>
+        </view>
+        <view class="job-location">
+          <text class="job-location-city">{{item.district || item.city || '本地'}}</text>
+          <block wx:if="{{item.address}}">
+            <text class="job-location-separator">·</text>
+            <text class="job-location-detail">{{item.address}}</text>
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-state" wx:if="{{loading && jobs.length === 0}}">
+    <text>正在加载岗位...</text>
+  </view>
+
+  <view class="empty-state" wx:if="{{!loading && jobs.length === 0}}">
+    <view class="empty-icon"></view>
+    <text class="empty-text">{{emptyText}}</text>
+    <view class="empty-btn" bindtap="resetFilters">
+      <text>重置筛选条件</text>
+    </view>
+  </view>
+
+  <view class="load-more" wx:if="{{loading && jobs.length > 0}}">
+    <text>正在加载更多...</text>
+  </view>
+
+  <view class="back-top" wx:if="{{showBackTop}}" bindtap="scrollToTop">
+    <view class="back-top-arrow"></view>
+  </view>
+</view>

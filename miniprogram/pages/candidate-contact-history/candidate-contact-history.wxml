@@ -1,0 +1,39 @@
+<view class="contact-history-page">
+  <view class="loading-state" wx:if="{{loading && contacts.length === 0}}">正在加载联系记录</view>
+
+  <view class="empty-state" wx:if="{{!loading && contacts.length === 0}}">
+    <view class="empty-mark"></view>
+    <text class="empty-title">还没有联系记录</text>
+    <text class="empty-desc">查看岗位招聘电话后，对应岗位和联系人会显示在这里。</text>
+  </view>
+
+  <view
+    class="contact-item {{item.available ? '' : 'disabled'}}"
+    wx:for="{{contacts}}"
+    wx:key="jobId"
+    data-job-id="{{item.jobId}}"
+    data-available="{{item.available}}"
+    bindtap="onJobTap"
+  >
+    <view class="contact-top">
+      <view class="contact-main">
+        <text class="job-title">{{item.jobTitle}}</text>
+        <text class="company-name">{{item.companyName}}</text>
+      </view>
+      <text class="status-text {{item.available ? 'available' : 'offline'}}">{{item.statusText}}</text>
+    </view>
+    <view class="contact-person-row">
+      <view class="contact-avatar">联</view>
+      <view class="contact-person">
+        <text class="contact-name">联系人：{{item.contactName}}</text>
+        <text class="contact-time">{{item.timeText}}</text>
+      </view>
+      <button
+        class="call-button"
+        wx:if="{{item.contactPhone}}"
+        data-phone="{{item.contactPhone}}"
+        catchtap="onCallTap"
+      >拨打</button>
+    </view>
+  </view>
+</view>

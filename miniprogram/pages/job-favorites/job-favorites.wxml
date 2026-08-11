@@ -1,0 +1,49 @@
+<view class="favorites-page">
+  <view class="page-head">
+    <text class="page-title">收藏职位</text>
+    <text class="page-subtitle">这里会实时显示岗位是否还在招聘。</text>
+  </view>
+
+  <view class="loading-card card" wx:if="{{loading && favorites.length === 0}}">
+    <text>正在加载收藏职位</text>
+  </view>
+
+  <view class="empty-card card" wx:if="{{!loading && favorites.length === 0}}">
+    <view class="empty-icon"></view>
+    <text class="empty-title">还没有收藏职位</text>
+    <text class="empty-desc">看到合适岗位，可以先点收藏，回头再看。</text>
+  </view>
+
+  <view
+    class="favorite-card card {{item.available ? '' : 'disabled'}}"
+    wx:for="{{favorites}}"
+    wx:key="id"
+    data-id="{{item.id}}"
+    data-available="{{item.available}}"
+    bindtap="onJobTap"
+  >
+    <view class="favorite-top">
+      <view class="favorite-main">
+        <text class="job-title">{{item.title}}</text>
+        <text class="company-line">{{item.company}}</text>
+      </view>
+      <view class="favorite-side">
+        <text class="status-pill {{item.available ? 'status-green' : 'status-gray'}}">{{item.statusText}}</text>
+        <text class="job-salary salary">{{item.salary}}</text>
+      </view>
+    </view>
+
+    <view class="job-tags">
+      <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+    </view>
+
+    <view class="favorite-bottom">
+      <view class="company-logo avatar-placeholder">{{item.companyLogo}}</view>
+      <view class="favorite-meta">
+        <text>{{item.type}}</text>
+        <text>{{item.favoritedAt}}</text>
+      </view>
+      <text class="enter-text" wx:if="{{item.available}}">查看详情</text>
+    </view>
+  </view>
+</view>

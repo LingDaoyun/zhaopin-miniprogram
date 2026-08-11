@@ -7,13 +7,29 @@
         <text class="detail-salary salary">{{job.salary}}</text>
         <text class="detail-salary-desc" wx:if="{{job.salaryDesc}}">· {{job.salaryDesc}}</text>
       </view>
-      <view class="collect-btn" bindtap="onCollect">
+      <view wx:if="{{isLoggedIn}}" class="collect-btn" bindtap="onCollect">
         <view class="collect-icon {{collected ? 'collected' : ''}}">
           <view class="heart-left"></view>
           <view class="heart-right"></view>
         </view>
         <text class="collect-text">{{collected ? '已收藏' : '收藏'}}</text>
       </view>
+      <button
+        wx:else
+        class="collect-btn protected-action-button"
+        data-action="collect"
+        open-type="getPhoneNumber"
+        bindgetphonenumber="onProtectedWechatPhoneLogin"
+        loading="{{candidateLoginLoading}}"
+        disabled="{{candidateLoginLoading}}"
+        hover-class="none"
+      >
+        <view class="collect-icon">
+          <view class="heart-left"></view>
+          <view class="heart-right"></view>
+        </view>
+        <text class="collect-text">收藏</text>
+      </button>
     </view>
     <view class="detail-tags">
       <text class="tag">{{job.city}}</text>
@@ -21,84 +37,124 @@
       <text class="tag">{{job.education}}</text>
       <text class="tag tag-orange">{{job.type}}</text>
     </view>
-    <view class="detail-address">
+    <view class="detail-address" wx:if="{{isLoggedIn}}">
       <view class="address-icon"></view>
       <text class="address-text">{{job.district}} · {{job.address}}</text>
+    </view>
+    <button
+      class="detail-address detail-address-locked protected-action-button"
+      wx:else
+      data-action="address"
+      open-type="getPhoneNumber"
+      bindgetphonenumber="onProtectedWechatPhoneLogin"
+      loading="{{candidateLoginLoading}}"
+      disabled="{{candidateLoginLoading}}"
+      hover-class="none"
+    >
+      <view class="address-icon"></view>
+      <text class="address-text">登录后查看详细地址</text>
+    </button>
+    <view class="detail-meta">
+      <view class="meta-item">
+        <text class="meta-label">招聘人数</text>
+        <text class="meta-value">{{job.companySize}}</text>
+      </view>
+      <view class="meta-item benefits-meta">
+        <view class="benefits">
+          <text class="benefit-tag" wx:for="{{job.benefits}}" wx:key="index">{{item}}</text>
+        </view>
+      </view>
     </view>
   </view>
 
   <!-- 招聘者信息 -->
-  <view class="recruiter-card card">
-    <view class="recruiter-left">
-      <view class="recruiter-avatar avatar-placeholder" style="width: 80rpx; height: 80rpx; font-size: 30rpx; background-color: #E8F4FD; color: #5B8FF9;">
-        {{job.recruiter.avatar}}
+  <view class="contact-card card">
+    <view class="contact-fusion">
+      <view class="recruiter-avatar avatar-placeholder">
+        {{isLoggedIn ? job.recruiter.avatar : '登'}}
       </view>
-      <view class="recruiter-info">
-        <text class="recruiter-name">{{job.recruiter.name}}</text>
-        <text class="recruiter-position">{{job.recruiter.position}} · {{job.company}}</text>
-        <text class="recruiter-active">{{job.recruiter.activeTime}}</text>
+      <view class="contact-body">
+        <view class="contact-top">
+          <view class="contact-summary">
+            <text class="contact-title">{{isLoggedIn ? job.recruiter.name + ' · ' + job.company : '登录后查看招聘方'}}</text>
+            <text class="contact-subtitle">{{isLoggedIn ? job.recruiter.position : '当前小程序尚未登录，请先进行登录'}}</text>
+            <text class="recruiter-active">{{isLoggedIn ? job.recruiter.activeTime : '登录后查看招聘电话'}}</text>
+            <text class="recruiter-phone" wx:if="{{revealedContactPhone}}" bindtap="onCallRecruiter">{{revealedContactName}} · {{revealedContactPhone}}</text>
+          </view>
+          <view wx:if="{{isLoggedIn}}" class="recruiter-contact" bindtap="onRevealContact">
+            <text>{{contactLoading ? '查询中' : (revealedContactPhone ? '已显示电话' : (isLoggedIn ? '点击查看招聘电话' : '登录后查看招聘电话'))}}</text>
+          </view>
+          <button
+            wx:else
+            class="recruiter-contact recruiter-contact-locked protected-action-button"
+            data-action="contact"
+            open-type="getPhoneNumber"
+            bindgetphonenumber="onProtectedWechatPhoneLogin"
+            loading="{{candidateLoginLoading}}"
+            disabled="{{candidateLoginLoading}}"
+            hover-class="none"
+          >
+            <text>登录后查看招聘电话</text>
+          </button>
+        </view>
       </view>
     </view>
-    <view class="recruiter-chat" bindtap="onChat">
-      <text>立即沟通</text>
-    </view>
+    <button class="call-contact-btn" wx:if="{{revealedContactPhone}}" loading="{{phoneCalling}}" disabled="{{phoneCalling}}" bindtap="onCallRecruiter">拨打电话</button>
   </view>
 
-  <!-- 职位描述 -->
+  <!-- 职位描述与任职要求 -->
   <view class="section card">
-    <text class="section-title">职位描述</text>
+    <text class="section-title">职位描述与任职要求</text>
     <view class="section-content">
       <text class="content-item" wx:for="{{job.description}}" wx:key="index">{{item}}</text>
-    </view>
-  </view>
-
-  <!-- 任职要求 -->
-  <view class="section card">
-    <text class="section-title">任职要求</text>
-    <view class="section-content">
+      <view class="content-divider"></view>
       <text class="content-item" wx:for="{{job.requirements}}" wx:key="index">{{item}}</text>
-    </view>
-  </view>
-
-  <!-- 福利待遇 -->
-  <view class="section card">
-    <text class="section-title">福利待遇</text>
-    <view class="benefits">
-      <text class="benefit-tag" wx:for="{{job.benefits}}" wx:key="index">{{item}}</text>
-    </view>
-  </view>
-
-  <!-- 公司信息 -->
-  <view class="company-card card">
-    <view class="company-header">
-      <view
-        class="company-logo avatar-placeholder"
-        style="width: 80rpx; height: 80rpx; font-size: 30rpx; background-color: {{job.companyLogo === '字节' ? '#5B8FF9' : job.companyLogo === '阿里' ? '#FF8C3A' : job.companyLogo === '美团' ? '#FFD700' : job.companyLogo === '红书' ? '#FF4D6A' : job.companyLogo === '百度' ? '#4E6EF2' : job.companyLogo === '京东' ? '#E4393C' : job.companyLogo === '腾讯' ? '#00C853' : '#FF6B35'}}"
-      >
-        {{job.companyLogo}}
-      </view>
-      <view class="company-info">
-        <text class="company-name">{{job.company}}</text>
-        <text class="company-desc">{{job.companyStage}} · {{job.companySize}}</text>
-        <text class="company-industry">{{job.companyIndustry}}</text>
-      </view>
     </view>
   </view>
 
   <!-- 底部操作栏 -->
   <view class="bottom-bar">
     <view class="bottom-left">
-      <view class="bottom-action" bindtap="onCollect">
+      <view wx:if="{{isLoggedIn}}" class="bottom-action" bindtap="onCollect">
         <view class="bottom-icon {{collected ? 'active' : ''}}"></view>
         <text>{{collected ? '已收藏' : '收藏'}}</text>
       </view>
-      <view class="bottom-action">
-        <view class="bottom-icon share-icon"></view>
+      <button
+        wx:else
+        class="bottom-action protected-action-button"
+        data-action="collect"
+        open-type="getPhoneNumber"
+        bindgetphonenumber="onProtectedWechatPhoneLogin"
+        loading="{{candidateLoginLoading}}"
+        disabled="{{candidateLoginLoading}}"
+        hover-class="none"
+      >
+        <view class="bottom-icon"></view>
+        <text>收藏</text>
+      </button>
+      <button class="bottom-action share-action" open-type="share" hover-class="bottom-action-hover" aria-label="分享岗位">
+        <view class="share-icon">
+          <view class="share-tail"></view>
+          <view class="share-arc"></view>
+          <view class="share-arrow"></view>
+        </view>
         <text>分享</text>
-      </view>
+      </button>
     </view>
-    <view class="apply-btn" bindtap="onApply">
-      <text class="apply-text">投递简历</text>
+    <view wx:if="{{isLoggedIn}}" class="apply-btn" bindtap="onApply">
+      <text class="apply-text">{{applying ? '投递中' : (isLoggedIn ? '投递简历' : '登录后投递')}}</text>
     </view>
+    <button
+      wx:else
+      class="apply-btn protected-action-button"
+      data-action="apply"
+      open-type="getPhoneNumber"
+      bindgetphonenumber="onProtectedWechatPhoneLogin"
+      loading="{{candidateLoginLoading}}"
+      disabled="{{candidateLoginLoading}}"
+      hover-class="none"
+    >
+      <text class="apply-text">登录后投递</text>
+    </button>
   </view>
 </view>

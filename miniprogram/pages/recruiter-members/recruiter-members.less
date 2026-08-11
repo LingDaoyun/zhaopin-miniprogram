@@ -1,0 +1,157 @@
+@import "../../styles/recruiter-theme.less";
+
+.members-page {
+  .recruiter-page();
+}
+
+.card {
+  .recruiter-surface();
+}
+
+.page-hero {
+  padding-bottom: 22rpx;
+}
+
+.hero-title {
+  display: block;
+  margin-bottom: 8rpx;
+  color: @recruiter-text;
+  font-size: 40rpx;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.hero-desc {
+  display: block;
+  color: @recruiter-muted;
+  font-size: 25rpx;
+  line-height: 1.5;
+}
+
+.add-card,
+.readonly-card {
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.card-title {
+  display: block;
+  margin-bottom: 8rpx;
+  color: @recruiter-text;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.card-desc {
+  display: block;
+  margin-bottom: 18rpx;
+  color: @recruiter-muted;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.add-row {
+  display: grid;
+  grid-template-columns: 1fr 144rpx;
+  gap: 12rpx;
+}
+
+.phone-input {
+  height: 74rpx;
+  padding: 0 18rpx;
+  border: 1rpx solid @recruiter-line;
+  border-radius: 12rpx;
+  background: #f8fbf9;
+  color: @recruiter-text;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.add-btn {
+  height: 74rpx;
+  border: 0;
+  border-radius: 12rpx;
+  background: @recruiter-primary;
+  color: #fff;
+  font-size: 27rpx;
+  font-weight: 900;
+  line-height: 74rpx;
+}
+
+.add-btn:active {
+  background: @recruiter-primary-pressed;
+}
+
+.add-btn::after {
+  border: 0;
+}
+
+.loading-card {
+  padding: 58rpx 26rpx;
+  color: @recruiter-muted;
+  font-size: 27rpx;
+  text-align: center;
+}
+
+.member-card {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  min-width: 0;
+  padding: 20rpx 22rpx;
+  margin-bottom: 12rpx;
+}
+
+.avatar {
+  display: flex;
+  width: 68rpx;
+  height: 68rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  background: rgba(25, 148, 255, 0.1);
+  color: @recruiter-primary-pressed;
+  font-size: 29rpx;
+  font-weight: 900;
+}
+
+.member-main {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.member-name {
+  overflow: hidden;
+  margin-bottom: 5rpx;
+  color: @recruiter-text;
+  font-size: 29rpx;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.member-phone {
+  color: @recruiter-muted;
+  font-size: 24rpx;
+}
+
+.role-pill {
+  flex-shrink: 0;
+  padding: 8rpx 12rpx;
+  border-radius: 10rpx;
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+.role-pill.owner {
+  background: rgba(255, 107, 26, 0.1);
+  color: @recruiter-accent;
+}
+
+.role-pill.hr {
+  background: rgba(25, 148, 255, 0.1);
+  color: @recruiter-primary-pressed;
+}

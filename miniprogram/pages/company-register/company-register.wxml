@@ -1,0 +1,130 @@
+<view class="company-register-page">
+  <view class="register-intro">
+    <text class="intro-title">{{heroTitle}}</text>
+    <text class="intro-desc">{{heroDesc}}</text>
+  </view>
+
+  <view wx:if="{{mode === 'resubmit'}}" class="resubmit-alert">
+    <view class="alert-mark">!</view>
+    <text>这次提交会作为新的审核流水记录，原来的拒绝原因会保留在操作日志里。</text>
+  </view>
+
+  <view class="progress-panel">
+    <view class="progress-head">
+      <view class="progress-copy">
+        <text class="progress-caption">企业资料</text>
+        <text class="progress-title">{{stepTitle}}</text>
+      </view>
+      <text class="progress-count">{{progressText}}</text>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{progressWidth}}"></view>
+    </view>
+  </view>
+
+  <view class="form-panel">
+    <block wx:if="{{step === 0}}">
+      <view class="field">
+        <text class="field-label">公司名称</text>
+        <input class="field-input" placeholder="例如：张庄镇好味食品厂" value="{{form.name}}" data-field="name" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">公司简称</text>
+        <input class="field-input" placeholder="例如：好味食品" value="{{form.shortName}}" data-field="shortName" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">所属行业</text>
+        <input class="field-input" placeholder="例如：食品加工、商超零售" value="{{form.industry}}" data-field="industry" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">公司规模</text>
+        <input class="field-input" placeholder="例如：20-99人" value="{{form.scale}}" data-field="scale" bindinput="onInput" />
+      </view>
+    </block>
+
+    <block wx:elif="{{step === 1}}">
+      <view class="field">
+        <text class="field-label">统一社会信用代码</text>
+        <input class="field-input" placeholder="有营业执照再填写，没有可先留空" value="{{form.unifiedSocialCreditCode}}" data-field="unifiedSocialCreditCode" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">法人/联系人姓名</text>
+        <input class="field-input" placeholder="营业执照上的法人" value="{{form.legalPersonName}}" data-field="legalPersonName" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">法人/联系人手机号</text>
+        <input class="field-input" type="number" placeholder="方便审核联系" value="{{form.legalPersonPhone}}" data-field="legalPersonPhone" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">公司地址</text>
+        <input class="field-input" placeholder="县区、乡镇、街道、门牌号" value="{{form.address}}" data-field="address" bindinput="onInput" />
+      </view>
+
+      <view class="upload-row" bindtap="onUploadLicense">
+        <view class="upload-icon">照</view>
+        <view class="upload-copy">
+          <text class="upload-title">营业执照 / 门头照 / 公司实景</text>
+          <text class="upload-desc">{{licenseText}}</text>
+        </view>
+        <view class="upload-arrow"></view>
+      </view>
+      <view wx:if="{{licenseFiles.length}}" class="license-preview-box">
+        <view class="license-preview-head">
+          <text class="license-preview-title">已选照片</text>
+          <text class="license-preview-count">{{licenseFiles.length}}/{{maxLicenseCount}}</text>
+        </view>
+        <scroll-view class="license-preview-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+          <view class="license-preview-list">
+            <view wx:for="{{licenseFiles}}" wx:key="id" class="license-thumb-card">
+              <view class="license-thumb-media">
+                <image
+                  wx:if="{{!item.previewFailed}}"
+                  class="license-thumb"
+                  src="{{item.previewUrl}}"
+                  mode="aspectFit"
+                  data-index="{{index}}"
+                  data-group="licenseFiles"
+                  binderror="onImageThumbError"
+                  bindtap="onPreviewLicense"
+                />
+                <view wx:else class="license-thumb-fallback" data-index="{{index}}" bindtap="onPreviewLicense">点开查看</view>
+                <view class="license-remove" data-index="{{index}}" catchtap="onRemoveLicense">×</view>
+              </view>
+              <text class="license-thumb-name">{{item.name}}</text>
+            </view>
+            <view wx:if="{{licenseFiles.length < maxLicenseCount}}" class="license-add-card" bindtap="onUploadLicense">
+              <text class="license-add-plus">+</text>
+              <text class="license-add-text">继续添加</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="field">
+        <text class="field-label">公司网站</text>
+        <input class="field-input" placeholder="没有可不填" value="{{form.website}}" data-field="website" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">经营范围</text>
+        <textarea class="field-textarea" placeholder="简单写主营业务" value="{{form.businessScope}}" data-field="businessScope" bindinput="onInput"></textarea>
+      </view>
+      <view class="field">
+        <text class="field-label">公司介绍</text>
+        <textarea class="field-textarea" placeholder="例如：本地门店、工厂、食宿情况等" value="{{form.description}}" data-field="description" bindinput="onInput"></textarea>
+      </view>
+      <view class="confirm-note confirm-note-submit">
+        <text>提交后进入审核，管理员通过前暂不能正式发布岗位。</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="sticky-actions">
+    <view class="ghost-btn" bindtap="onPrev">{{step === 0 ? '返回' : '上一步'}}</view>
+    <view wx:if="{{step < 2}}" class="submit-btn" bindtap="onNext">下一步</view>
+    <button wx:else class="submit-btn submit-button" loading="{{loading}}" disabled="{{loading}}" bindtap="onSubmit">
+      {{loading ? '正在提交' : submitText}}
+    </button>
+  </view>
+</view>

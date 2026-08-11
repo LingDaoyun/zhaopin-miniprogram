@@ -1,0 +1,67 @@
+<view class="applications-page">
+  <view class="page-head">
+    <text class="page-title">{{title}}</text>
+    <text class="page-subtitle">{{subtitle}}</text>
+  </view>
+
+  <view class="loading-card card" wx:if="{{loading && applications.length === 0}}">
+    <text>正在加载</text>
+  </view>
+
+  <view class="empty-card card" wx:if="{{!loading && applications.length === 0}}">
+    <view class="empty-icon"></view>
+    <text class="empty-title">{{mode === 'recruiter' ? '还没有收到简历' : (requestedStatus === 'INTERVIEW' ? '暂无面试邀约' : '还没有投递记录')}}</text>
+    <text class="empty-desc">{{mode === 'recruiter' ? '有求职者投递后会出现在这里。' : (requestedStatus === 'INTERVIEW' ? '招聘方发出面试邀约后，会在这里显示。' : '看到合适岗位，可以先投递，等待招聘方电话联系。')}}</text>
+  </view>
+
+  <view
+    class="application-card card"
+    wx:for="{{applications}}"
+    wx:key="id"
+    data-job-id="{{item.jobId}}"
+    data-available="{{item.jobAvailable}}"
+    bindtap="onApplicationTap"
+  >
+    <view class="application-top">
+      <view class="application-main">
+        <text class="job-title">{{item.jobTitle}}</text>
+        <text class="company-line">{{item.companyName}}</text>
+      </view>
+      <text class="status-pill status-{{item.statusTone}}">{{item.statusText}}</text>
+    </view>
+
+    <view class="candidate-line" wx:if="{{mode === 'recruiter'}}">
+      <text>{{item.candidateName}}</text>
+      <text
+        wx:if="{{item.candidatePhone}}"
+        class="phone-link"
+        data-id="{{item.id}}"
+        data-phone="{{item.candidatePhone}}"
+        bindtap="onCandidatePhoneTap"
+      > · {{item.candidatePhone}}</text>
+    </view>
+
+    <view class="view-state-line" wx:if="{{mode === 'candidate'}}">
+      <text>投递进展：{{item.statusText}}</text>
+      <text class="job-state status-{{item.jobStatusTone}}">{{item.jobStatusText}}</text>
+    </view>
+
+    <view class="message-line" wx:if="{{item.applyMessage}}">
+      <text>{{item.applyMessage}}</text>
+    </view>
+
+    <view class="application-bottom">
+      <text class="time-text">{{item.time}}</text>
+      <view class="application-actions">
+        <button
+          class="plain-action"
+          wx:if="{{mode === 'recruiter'}}"
+          data-id="{{item.id}}"
+          bindtap="onStatusTap"
+        >
+          处理
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

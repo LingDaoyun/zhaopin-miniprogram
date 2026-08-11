@@ -1,0 +1,115 @@
+.application-detail-page {
+  min-height: 100vh;
+  padding: 24rpx 28rpx 150rpx;
+  background:
+    radial-gradient(circle at 86% 0%, rgba(22, 199, 132, 0.12), transparent 220rpx),
+    linear-gradient(180deg, #f5f8fc 0%, #eef3f8 100%);
+  box-sizing: border-box;
+}
+
+.detail-card {
+  padding: 26rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+.section-title {
+  color: #122033;
+  font-size: 31rpx;
+  font-weight: 900;
+}
+
+.status-pill {
+  padding: 8rpx 14rpx;
+  border-radius: 10rpx;
+  background: rgba(22, 199, 132, 0.1);
+  color: #0b8f65;
+  font-size: 23rpx;
+  font-weight: 900;
+}
+
+.job-title {
+  display: block;
+  color: #122033;
+  font-size: 38rpx;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.company-name,
+.time-text {
+  display: block;
+  margin-top: 10rpx;
+  color: #667085;
+  font-size: 26rpx;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid rgba(15, 23, 42, 0.08);
+}
+
+.info-row:last-child {
+  border-bottom: 0;
+}
+
+.info-label {
+  color: #8a94a3;
+  font-size: 26rpx;
+}
+
+.info-value {
+  color: #122033;
+  font-size: 29rpx;
+  font-weight: 900;
+}
+
+.phone-value {
+  color: #ff6b1a;
+}
+
+.message-text {
+  display: block;
+  min-height: 88rpx;
+  padding: 18rpx;
+  border-radius: 14rpx;
+  background: #f6f9fc;
+  color: #667085;
+  font-size: 27rpx;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.resume-action,
+.retry-btn {
+  height: 72rpx;
+  margin-top: 20rpx;
+  border-radius: 14rpx;
+  background: linear-gradient(135deg, #16c784 0%, #2d6ee0 100%);
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 900;
+  line-height: 72rpx;
+}
+
+.resume-action::after,
+.retry-btn::after {
+  border: 0;
+}
+
+.detail-loading,
+.detail-state {
+  padding: 80rpx 30rpx;
+  color: #667085;
+  font-size: 28rpx;
+  text-align: center;
+}

@@ -1,0 +1,212 @@
+.favorites-page {
+  min-height: 100vh;
+  padding: 24rpx 28rpx 140rpx;
+  background: #FFF7E8;
+  box-sizing: border-box;
+}
+
+.page-head {
+  margin-bottom: 22rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-title {
+  color: #263238;
+  font-size: 42rpx;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 10rpx;
+}
+
+.page-subtitle {
+  color: #6D6256;
+  font-size: 27rpx;
+  line-height: 1.5;
+}
+
+.loading-card,
+.empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 30rpx;
+  color: #6D6256;
+  font-size: 28rpx;
+}
+
+.empty-icon {
+  width: 96rpx;
+  height: 72rpx;
+  margin-bottom: 24rpx;
+  border: 4rpx solid #FFD59A;
+  border-radius: 16rpx;
+  background: #FFFFFF;
+}
+
+.empty-title {
+  color: #263238;
+  font-size: 31rpx;
+  font-weight: 900;
+  margin-bottom: 10rpx;
+}
+
+.empty-desc {
+  color: #6D6256;
+  font-size: 26rpx;
+}
+
+.favorite-card {
+  padding: 26rpx;
+  margin-bottom: 20rpx;
+}
+
+.favorite-card.disabled {
+  opacity: 0.72;
+}
+
+.favorite-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+  margin-bottom: 16rpx;
+}
+
+.favorite-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.job-title {
+  color: #263238;
+  font-size: 34rpx;
+  font-weight: 900;
+  line-height: 1.25;
+  margin-bottom: 8rpx;
+}
+
+.company-line {
+  color: #0E9F7C;
+  font-size: 26rpx;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.favorite-side {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+}
+
+.status-pill {
+  padding: 8rpx 14rpx;
+  border-radius: 10rpx;
+  font-size: 23rpx;
+  font-weight: 900;
+  white-space: nowrap;
+  margin-bottom: 10rpx;
+}
+
+.status-green {
+  background: #E8FFF7;
+  color: #0E9F7C;
+}
+
+.status-gray {
+  background: #F1F2EF;
+  color: #6D6256;
+}
+
+.job-salary {
+  font-size: 31rpx;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.job-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-bottom: 18rpx;
+}
+
+.favorite-bottom {
+  display: flex;
+  align-items: center;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #F1E3CF;
+}
+
+.company-logo {
+  width: 58rpx;
+  height: 58rpx;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+  font-size: 24rpx;
+  background: #E8FFF7;
+  color: #0E9F7C;
+}
+
+.favorite-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  color: #6D6256;
+  font-size: 24rpx;
+  line-height: 1.35;
+}
+
+.enter-text {
+  color: #E66F1E;
+  font-size: 25rpx;
+  font-weight: 900;
+}
+
+/* flat override */
+.favorites-page {
+  background:
+    radial-gradient(circle at 86% 0%, rgba(22, 199, 132, 0.12), transparent 220rpx),
+    linear-gradient(180deg, #f5f8fc 0%, #eef3f8 100%);
+}
+
+.page-title,
+.empty-title,
+.job-title {
+  color: #122033;
+}
+
+.page-subtitle,
+.empty-desc,
+.favorite-meta,
+.status-gray {
+  color: #667085;
+}
+
+.company-line,
+.company-logo {
+  color: #0b8f65;
+  background: rgba(22, 199, 132, 0.1);
+}
+
+.status-green {
+  background: rgba(22, 199, 132, 0.1);
+  color: #0b8f65;
+}
+
+.empty-icon {
+  border-color: rgba(22, 199, 132, 0.18);
+}
+
+.favorite-bottom {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+.enter-text {
+  color: #ff6b1a;
+}

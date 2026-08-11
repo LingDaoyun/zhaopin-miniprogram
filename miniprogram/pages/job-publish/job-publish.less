@@ -1,0 +1,210 @@
+@import "../../styles/recruiter-theme.less";
+
+.job-publish-page {
+  .recruiter-page();
+}
+
+.publish-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70rpx;
+  margin-bottom: 18rpx;
+}
+
+.publish-title {
+  color: @recruiter-text;
+  font-size: 38rpx;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.publish-company {
+  max-width: 360rpx;
+  margin-left: 20rpx;
+  overflow: hidden;
+  color: @recruiter-primary-pressed;
+  font-size: 24rpx;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.form-section {
+  .recruiter-surface();
+  margin-bottom: 18rpx;
+  padding: 8rpx 24rpx 4rpx;
+}
+
+.section-title {
+  display: block;
+  padding: 20rpx 0 8rpx;
+  color: @recruiter-text;
+  font-size: 29rpx;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.field {
+  min-width: 0;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid @recruiter-line;
+}
+
+.field:last-child {
+  border-bottom: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22rpx;
+  border-bottom: 1rpx solid @recruiter-line;
+}
+
+.field-row .field {
+  border-bottom: 0;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8rpx;
+  color: @recruiter-muted;
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.field-input,
+.select-value {
+  width: 100%;
+  min-width: 0;
+  height: 68rpx;
+  color: @recruiter-text;
+  font-size: 29rpx;
+  font-weight: 700;
+  line-height: 68rpx;
+}
+
+.select-value {
+  position: relative;
+  padding-right: 28rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-value::after {
+  content: '';
+  position: absolute;
+  top: 25rpx;
+  right: 4rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-right: 3rpx solid @recruiter-weak;
+  border-bottom: 3rpx solid @recruiter-weak;
+  transform: rotate(45deg);
+}
+
+.salary-value {
+  color: @recruiter-accent;
+}
+
+.feature-field {
+  padding-bottom: 22rpx;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 14rpx;
+}
+
+.feature-chip {
+  min-height: 52rpx;
+  padding: 10rpx 16rpx;
+  border: 1rpx solid @recruiter-line;
+  border-radius: 10rpx;
+  background: #f7faf8;
+  color: @recruiter-muted;
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 30rpx;
+}
+
+.feature-chip.active {
+  border-color: rgba(25, 148, 255, 0.28);
+  background: rgba(25, 148, 255, 0.1);
+  color: @recruiter-primary-pressed;
+}
+
+.details-section {
+  padding-top: 0;
+}
+
+.details-field {
+  padding-top: 0;
+}
+
+.field-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.details-title {
+  padding-bottom: 14rpx;
+}
+
+.field-count {
+  color: @recruiter-weak;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.field-count.over-limit {
+  color: #d64545;
+}
+
+.field-textarea {
+  width: 100%;
+  padding: 18rpx 20rpx;
+  border: 1rpx solid @recruiter-line;
+  border-radius: 12rpx;
+  background: #f7faf8;
+  color: @recruiter-text;
+  font-size: 28rpx;
+  line-height: 1.65;
+  box-sizing: border-box;
+}
+
+.details-textarea {
+  height: 300rpx;
+}
+
+.submit-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  padding: 16rpx 28rpx calc(16rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid @recruiter-line;
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.submit-btn {
+  .recruiter-primary-button();
+  width: 100%;
+  line-height: 88rpx;
+  font-size: 30rpx;
+}
+
+.submit-btn:active {
+  background: @recruiter-primary-pressed;
+}
+
+.submit-btn::after {
+  border: 0;
+}

@@ -1,56 +1,58 @@
 <view class="profile-page">
-  <!-- 用户信息头部 -->
   <view class="profile-header">
-    <view class="profile-bg"></view>
     <view class="profile-info">
-      <view class="profile-avatar avatar-placeholder" style="width: 120rpx; height: 120rpx; font-size: 44rpx; background-color: #00BEAE;">
-        {{userInfo.avatar}}
+      <view class="avatar-column">
+        <button
+          class="profile-avatar avatar-placeholder"
+          open-type="chooseAvatar"
+          bindchooseavatar="onChooseWechatAvatar"
+          loading="{{avatarUpdating}}"
+          disabled="{{avatarUpdating}}"
+          hover-class="none"
+        >
+          <image class="profile-avatar-img" wx:if="{{headerAvatarUrl}}" src="{{headerAvatarUrl}}" mode="aspectFill"></image>
+          <text wx:else>{{headerAvatar}}</text>
+        </button>
       </view>
       <view class="profile-detail">
-        <text class="profile-name">{{userInfo.name}}</text>
+        <text class="mode-label">{{modeLabel}}</text>
+        <text class="profile-name">{{headerTitle}}</text>
         <view class="profile-status">
           <view class="status-dot"></view>
-          <text class="status-text">{{userInfo.status}}</text>
+          <text class="status-text">{{headerSubtitle}}</text>
         </view>
       </view>
-      <view class="edit-btn" bindtap="onEditProfile">
-        <text class="edit-text">编辑</text>
+      <view class="profile-actions">
+        <view class="switch-btn" bindtap="onSwitchEntryTap">
+          <text class="switch-text">{{isLoggedIn ? '切换' : '选择'}}</text>
+        </view>
+        <view class="edit-btn" bindtap="onEditProfile" wx:if="{{isLoggedIn}}">
+          <text class="edit-text">编辑</text>
+        </view>
       </view>
     </view>
     <view class="profile-tags">
-      <text class="profile-tag">{{userInfo.position}}</text>
-      <text class="profile-tag">{{userInfo.experience}}经验</text>
-      <text class="profile-tag">{{userInfo.education}}</text>
+      <text class="profile-tag" wx:for="{{headerTags}}" wx:key="*this">{{item}}</text>
     </view>
   </view>
 
-  <!-- 数据统计 -->
   <view class="stats-bar card">
-    <view class="stat-item">
-      <text class="stat-num">28</text>
-      <text class="stat-label">沟通</text>
-    </view>
-    <view class="stat-divider"></view>
-    <view class="stat-item">
-      <text class="stat-num">12</text>
-      <text class="stat-label">投递</text>
-    </view>
-    <view class="stat-divider"></view>
-    <view class="stat-item">
-      <text class="stat-num">5</text>
-      <text class="stat-label">面试</text>
-    </view>
-    <view class="stat-divider"></view>
-    <view class="stat-item">
-      <text class="stat-num">8</text>
-      <text class="stat-label">收藏</text>
-    </view>
+    <block wx:for="{{statsList}}" wx:key="label">
+      <view
+        class="stat-item {{item.url ? 'stat-clickable' : ''}}"
+        data-index="{{index}}"
+        bindtap="onStatTap"
+      >
+        <text class="stat-num">{{item.value}}</text>
+        <text class="stat-label">{{item.label}}</text>
+      </view>
+      <view class="stat-divider" wx:if="{{index < statsList.length - 1}}"></view>
+    </block>
   </view>
 
-  <!-- 功能菜单 -->
   <view class="menu-section">
     <view
-      class="menu-item card"
+      class="menu-item"
       wx:for="{{menuList}}"
       wx:key="title"
       data-index="{{index}}"
@@ -67,32 +69,130 @@
     </view>
   </view>
 
-  <!-- 简历完成度 -->
-  <view class="resume-progress card">
+  <view class="resume-progress card" wx:if="{{showProgress}}">
     <view class="progress-header">
-      <text class="progress-title">简历完成度</text>
-      <text class="progress-percent">85%</text>
+      <text class="progress-title">{{progressTitle}}</text>
+      <text class="progress-percent">{{progressPercent}}</text>
     </view>
     <view class="progress-bar">
-      <view class="progress-fill" style="width: 85%"></view>
+      <view class="progress-fill" style="width: {{progressWidth}}"></view>
     </view>
-    <text class="progress-tip">完善项目经验可提高至95%</text>
+    <text class="progress-tip">{{progressTip}}</text>
   </view>
 
-  <!-- 设置菜单 -->
-  <view class="settings-section">
-    <view
-      class="setting-item card"
-      wx:for="{{settingsList}}"
-      wx:key="title"
-      data-index="{{index}}"
-      bindtap="onSettingTap"
-    >
-      <view class="setting-left">
-        <text class="setting-icon">{{item.icon}}</text>
-        <text class="setting-title">{{item.title}}</text>
+  <view class="logout-section" wx:if="{{isLoggedIn}}">
+    <button class="logout-btn" bindtap="onLogoutTap">退出当前账号</button>
+  </view>
+</view>
+
+<view class="completion-mask" wx:if="{{completionVisible}}" catchtouchmove="noop">
+  <view class="completion-dialog">
+    <view class="completion-head">
+      <view>
+        <text class="completion-title">完善求职资料</text>
+        <text class="completion-step">{{completionStep === 0 ? '基础信息' : '求职意向'}} · {{completionStep + 1}}/2</text>
       </view>
-      <view class="menu-arrow"></view>
+      <view class="completion-close" bindtap="onCompletionClose">×</view>
+    </view>
+
+    <view class="completion-body" wx:if="{{completionStep === 0}}">
+      <view class="field">
+        <text class="field-label">真实姓名</text>
+        <input class="field-input" placeholder="方便老板称呼你" value="{{completionForm.realName}}" data-field="realName" bindinput="onCompletionInput" />
+      </view>
+
+      <view class="field">
+        <text class="field-label">常用手机号</text>
+        <input class="field-input" type="number" placeholder="可修改微信手机号" value="{{completionForm.phone}}" data-field="phone" bindinput="onCompletionInput" />
+      </view>
+
+      <view class="field-row">
+        <picker class="field half" range="{{ageOptions}}" value="{{completionForm.ageIndex}}" data-field="age" bindchange="onCompletionPickerChange">
+          <text class="field-label">年龄</text>
+          <view class="select-value">{{completionForm.age ? completionForm.age + '岁' : '请选择'}}</view>
+        </picker>
+        <picker class="field half" range="{{genderOptions}}" value="{{completionForm.genderIndex}}" data-field="gender" bindchange="onCompletionPickerChange">
+          <text class="field-label">性别</text>
+          <view class="select-value">{{genderOptions[completionForm.genderIndex]}}</view>
+        </picker>
+      </view>
+
+      <picker class="field" mode="region" bindchange="onCompletionCityChange">
+        <text class="field-label">常住地区</text>
+        <view class="select-value">{{completionForm.city || '请选择省市区'}}</view>
+      </picker>
+
+      <picker class="field" range="{{currentStatusOptions}}" value="{{completionForm.currentStatusIndex}}" data-field="currentStatus" bindchange="onCompletionPickerChange">
+        <text class="field-label">当前状态</text>
+        <view class="select-value">{{currentStatusOptions[completionForm.currentStatusIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="completion-body" wx:else>
+      <picker class="field" range="{{expectedPositionOptions}}" value="{{completionForm.expectedPositionIndex}}" data-field="expectedPosition" bindchange="onCompletionPickerChange">
+        <text class="field-label">意向岗位</text>
+        <view class="select-value">{{expectedPositionOptions[completionForm.expectedPositionIndex]}}</view>
+      </picker>
+
+      <view class="field" wx:if="{{completionForm.expectedPositionIndex === expectedPositionOptions.length - 1}}">
+        <text class="field-label">具体岗位</text>
+        <input class="field-input" placeholder="比如叉车司机、收银员" value="{{completionForm.customPosition}}" data-field="customPosition" bindinput="onCompletionInput" />
+      </view>
+
+      <picker class="field" mode="region" bindchange="onCompletionExpectedCityChange">
+        <text class="field-label">意向地区</text>
+        <view class="select-value">{{completionForm.expectedCity || completionForm.city || '请选择省市区'}}</view>
+      </picker>
+
+      <picker class="field" range="{{jobTypeOptions}}" value="{{completionForm.jobTypeIndex}}" data-field="jobType" bindchange="onCompletionPickerChange">
+        <text class="field-label">工作类型</text>
+        <view class="select-value">{{jobTypeOptions[completionForm.jobTypeIndex]}}</view>
+      </picker>
+
+      <view class="field">
+        <text class="field-label">专业技能</text>
+        <view class="skill-grid">
+          <view
+            class="skill-chip {{item.selected ? 'active' : ''}}"
+            wx:for="{{completionSkillOptions}}"
+            wx:key="label"
+            data-index="{{index}}"
+            bindtap="onCompletionSkillTap"
+          >
+            {{item.label}}
+          </view>
+        </view>
+        <input class="field-input skill-input" placeholder="其他技能，用逗号隔开" value="{{completionForm.customSkills}}" data-field="customSkills" bindinput="onCompletionInput" />
+      </view>
+
+      <view class="field">
+        <text class="field-label">附件简历</text>
+        <view class="resume-upload" bindtap="onCompletionChooseResume">
+          <text class="resume-upload-title">{{completionForm.attachmentName || (completionUploadLoading ? '正在上传...' : '上传 PDF / Word 简历')}}</text>
+          <text class="resume-upload-desc">{{completionForm.attachmentName ? '已保存到简历附件' : '可选，有文件老板更好了解你'}}</text>
+        </view>
+        <view class="resume-remove" wx:if="{{completionForm.attachmentName}}" bindtap="onCompletionRemoveResume">移除附件</view>
+      </view>
+    </view>
+
+    <view class="completion-actions">
+      <button class="completion-secondary" bindtap="onCompletionPrev">{{completionStep === 0 ? '稍后再填' : '上一步'}}</button>
+      <button
+        class="completion-primary"
+        wx:if="{{completionStep === 0}}"
+        bindtap="onCompletionNext"
+      >
+        下一步
+      </button>
+      <button
+        class="completion-primary"
+        wx:else
+        loading="{{completionLoading}}"
+        disabled="{{completionLoading}}"
+        bindtap="onCompletionSubmit"
+      >
+        保存资料
+      </button>
     </view>
   </view>
 </view>

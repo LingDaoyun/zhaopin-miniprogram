@@ -1,0 +1,165 @@
+@import "../../styles/recruiter-theme.less";
+
+.viewers-page {
+  .recruiter-page();
+}
+
+.card {
+  .recruiter-surface();
+}
+
+.page-hero {
+  padding-bottom: 22rpx;
+}
+
+.hero-title {
+  display: block;
+  margin-bottom: 8rpx;
+  color: @recruiter-text;
+  font-size: 40rpx;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.hero-desc {
+  display: block;
+  color: @recruiter-muted;
+  font-size: 25rpx;
+  line-height: 1.5;
+}
+
+.viewer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.viewer-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18rpx;
+  min-width: 0;
+  padding: 24rpx;
+}
+
+.viewer-avatar {
+  display: flex;
+  width: 84rpx;
+  height: 84rpx;
+  flex: 0 0 84rpx;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1rpx solid rgba(25, 148, 255, 0.18);
+  border-radius: 14rpx;
+  background: rgba(25, 148, 255, 0.1);
+  color: @recruiter-primary-pressed;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.viewer-avatar-image {
+  width: 100%;
+  height: 100%;
+}
+
+.viewer-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.viewer-main {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.viewer-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.viewer-name {
+  overflow: hidden;
+  min-width: 0;
+  color: @recruiter-text;
+  font-size: 30rpx;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viewer-gender {
+  flex-shrink: 0;
+  padding: 6rpx 12rpx;
+  border-radius: 10rpx;
+  background: rgba(25, 148, 255, 0.1);
+  color: @recruiter-primary-pressed;
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+.viewer-time {
+  flex-shrink: 0;
+  color: @recruiter-muted;
+  font-size: 23rpx;
+  text-align: right;
+}
+
+.phone-row {
+  display: flex;
+  min-height: 48rpx;
+  margin-top: 12rpx;
+  align-items: center;
+}
+
+.phone-action {
+  width: auto;
+  height: 48rpx;
+  margin: 0;
+  padding: 0 18rpx;
+  border-radius: 10rpx;
+  background: rgba(25, 148, 255, 0.1);
+  color: @recruiter-primary-pressed;
+  font-size: 23rpx;
+  font-weight: 900;
+  line-height: 48rpx;
+}
+
+.phone-action::after {
+  border: 0;
+}
+
+.phone-action[disabled] {
+  color: @recruiter-muted;
+  opacity: 1;
+}
+
+.phone-number {
+  color: @recruiter-text;
+  font-size: 27rpx;
+  font-weight: 900;
+}
+
+.empty-card {
+  padding: 58rpx 28rpx;
+  text-align: center;
+}
+
+.empty-title {
+  display: block;
+  margin-bottom: 10rpx;
+  color: @recruiter-text;
+  font-size: 31rpx;
+  font-weight: 900;
+}
+
+.empty-desc {
+  color: @recruiter-muted;
+  font-size: 25rpx;
+  line-height: 1.5;
+}

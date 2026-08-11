@@ -1,0 +1,53 @@
+<view class="application-detail-page">
+  <view class="detail-loading" wx:if="{{loading}}">正在加载投递详情</view>
+
+  <view class="detail-state card" wx:if="{{!loading && !item}}">
+    <text>{{errorMessage}}</text>
+    <button class="retry-btn" wx:if="{{id}}" bindtap="onRetryTap">重试</button>
+  </view>
+
+  <view wx:if="{{!loading && item}}">
+    <view class="detail-card card">
+      <view class="section-head">
+        <text class="section-title">投递岗位</text>
+        <text class="status-pill">{{item.statusText}}</text>
+      </view>
+      <text class="job-title">{{item.jobTitle}}</text>
+      <text class="company-name">{{item.companyName}}</text>
+      <text class="time-text">{{item.createdAtText}}</text>
+    </view>
+
+    <view class="detail-card card">
+      <view class="section-head">
+        <text class="section-title">基础信息</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">姓名</text>
+        <text class="info-value">{{item.candidateName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">年龄</text>
+        <text class="info-value">{{item.candidateAgeText}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">性别</text>
+        <text class="info-value">{{item.candidateGenderText}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">电话</text>
+        <text class="info-value phone-value" wx:if="{{item.candidatePhone}}" bindtap="onPhoneTap">{{item.candidatePhone}}</text>
+        <text class="info-value" wx:else>未提供</text>
+      </view>
+    </view>
+
+    <view class="detail-card card">
+      <view class="section-head">
+        <text class="section-title">详情简历</text>
+      </view>
+      <text class="message-text">{{item.applyMessage}}</text>
+      <button class="resume-action" bindtap="onResumeTap">
+        {{item.attachmentUrl ? item.attachmentName : '暂无附件简历'}}
+      </button>
+    </view>
+  </view>
+</view>

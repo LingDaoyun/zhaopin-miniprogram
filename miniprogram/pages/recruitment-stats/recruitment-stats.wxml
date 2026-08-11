@@ -1,0 +1,84 @@
+<view class="stats-navigation" style="padding-top: {{statusBarHeight}}px;">
+  <view class="stats-navigation-main" style="height: {{navigationBarHeight}}px;">
+    <view
+      class="navigation-action"
+      role="button"
+      aria-label="{{canNavigateBack ? '返回' : '主页'}}"
+      bindtap="onNavigationTap"
+    >
+      <view class="navigation-back-icon" wx:if="{{canNavigateBack}}"></view>
+      <view class="navigation-home-icon" wx:else>
+        <view class="navigation-home-door"></view>
+      </view>
+    </view>
+    <text class="stats-navigation-title">招聘效果</text>
+  </view>
+</view>
+
+<view class="stats-page">
+  <view class="company-strip">
+    <view class="company-mark">数</view>
+    <view class="company-copy">
+      <text class="company-name">{{companyName}}</text>
+      <text class="company-note">招聘数据实时更新</text>
+    </view>
+    <view class="live-badge">
+      <view class="live-dot"></view>
+      <text>实时</text>
+    </view>
+  </view>
+
+  <view class="overview-panel">
+    <view class="overview-copy">
+      <text class="overview-label">正在招聘</text>
+      <view class="overview-value-row">
+        <text class="overview-value">{{stats.publishedJobs}}</text>
+        <text class="overview-unit">个岗位</text>
+      </view>
+      <text class="overview-note">已审核通过并在首页展示</text>
+    </view>
+    <view class="overview-actions">
+      <view class="overview-action outline" bindtap="onManageTap">岗位管理</view>
+      <view class="overview-action solid" bindtap="onPublishTap">发布职位</view>
+    </view>
+  </view>
+
+  <view class="section-heading">
+    <text class="section-title">岗位数据</text>
+    <text class="section-note">点击数据查看详情</text>
+  </view>
+
+  <view class="loading-panel" wx:if="{{loading && cards.length === 0}}">
+    <view class="loading-dot"></view>
+    <text>正在加载招聘数据</text>
+  </view>
+
+  <view class="metric-grid" wx:elif="{{cards.length > 0}}">
+    <view
+      class="metric-item tone-{{item.tone}}"
+      wx:for="{{cards}}"
+      wx:key="label"
+      data-status="{{item.status}}"
+      data-target="{{item.target}}"
+      bindtap="onStatCardTap"
+    >
+      <view class="metric-top">
+        <text class="metric-value">{{item.value}}</text>
+        <view class="metric-arrow"></view>
+      </view>
+      <text class="metric-label">{{item.label}}</text>
+      <text class="metric-desc">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <view class="empty-panel" wx:else>
+    <view class="empty-mark">数</view>
+    <text class="empty-title">暂时没有招聘数据</text>
+    <text class="empty-desc">发布职位后，这里会展示审核、在招和浏览情况。</text>
+  </view>
+
+  <view class="insight-strip">
+    <view class="insight-mark">提</view>
+    <text class="insight-text">工资、工作地点和上下班时间写得越清楚，越容易收到合适的简历。</text>
+  </view>
+</view>

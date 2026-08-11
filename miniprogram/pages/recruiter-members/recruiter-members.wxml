@@ -1,0 +1,33 @@
+<view class="members-page">
+  <view class="page-hero">
+    <text class="hero-title">招聘员管理</text>
+    <text class="hero-desc">{{companyName}} · 老板可以添加招聘员，招聘员不能自己加入公司。</text>
+  </view>
+
+  <view class="add-card card" wx:if="{{canAdd}}">
+    <text class="card-title">添加招聘员</text>
+    <text class="card-desc">输入对方手机号。对方需要先登录过小程序，系统才能找到这个账号。</text>
+    <view class="add-row">
+      <input class="phone-input" type="number" maxlength="11" placeholder="招聘员手机号" value="{{phone}}" bindinput="onPhoneInput" />
+      <button class="add-btn" loading="{{adding}}" disabled="{{adding}}" bindtap="onAddTap">添加</button>
+    </view>
+  </view>
+
+  <view class="readonly-card card" wx:else>
+    <text class="card-title">你是招聘员</text>
+    <text class="card-desc">可以发布岗位、查看投递并联系求职者。添加招聘员需要老板操作。</text>
+  </view>
+
+  <view class="loading-card card" wx:if="{{loading && members.length === 0}}">
+    <text>正在加载</text>
+  </view>
+
+  <view class="member-card card" wx:for="{{members}}" wx:key="userId">
+    <view class="avatar">{{item.avatar}}</view>
+    <view class="member-main">
+      <text class="member-name">{{item.name}}</text>
+      <text class="member-phone">{{item.phone}}</text>
+    </view>
+    <view class="role-pill {{item.role === 'COMPANY_OWNER' ? 'owner' : 'hr'}}">{{item.roleText}}</view>
+  </view>
+</view>

@@ -1,0 +1,48 @@
+<view class="feedback-page">
+  <view class="feedback-hero">
+    <text class="feedback-title">问题反馈</text>
+    <text class="feedback-subtitle">把遇到的问题写清楚，处理进度会展示在下方。</text>
+  </view>
+
+  <view class="feedback-form">
+    <text class="feedback-card-title">提交反馈</text>
+    <input class="feedback-input" placeholder="联系方式" value="{{form.contact}}" data-field="contact" bindinput="onInput" />
+    <textarea class="feedback-textarea" placeholder="请写清遇到的问题" value="{{form.content}}" data-field="content" bindinput="onInput"></textarea>
+    <button class="feedback-submit" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmit">
+      {{submitting ? '正在提交' : '提交反馈'}}
+    </button>
+  </view>
+
+  <view class="admin-wechat-card">
+    <view class="admin-wechat-info">
+      <text class="feedback-card-title">管理员微信</text>
+      <text class="admin-wechat-tip">点击二维码可放大查看</text>
+    </view>
+    <view class="admin-wechat-qr" bindtap="onPreviewAdminWechatQr">
+      <image wx:if="{{adminWechatQrUrl}}" src="{{adminWechatQrUrl}}" mode="aspectFill"></image>
+      <text wx:else>暂未配置</text>
+    </view>
+  </view>
+
+  <view class="feedback-results">
+    <view class="result-header">
+      <text class="feedback-card-title">处理结果</text>
+      <text class="result-loading" wx:if="{{loadingResults}}">刷新中</text>
+    </view>
+    <view class="result-empty" wx:if="{{!loadingResults && feedbackResults.length === 0}}">
+      <text>还没有反馈记录</text>
+    </view>
+    <view
+      class="result-card"
+      wx:for="{{feedbackResults}}"
+      wx:key="id"
+    >
+      <view class="result-card-head">
+        <text class="result-status">{{item.statusText}}</text>
+        <text class="result-time">{{item.createdAt || ''}}</text>
+      </view>
+      <text class="result-content">{{item.content}}</text>
+      <view class="result-text">{{item.resultText}}</view>
+    </view>
+  </view>
+</view>

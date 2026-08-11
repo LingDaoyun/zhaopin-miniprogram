@@ -1,21 +1,16 @@
+import { getEntrySession, getStoredAccountUser } from './utils/user-session'
+
 App<IAppOption>({
   globalData: {
-    userInfo: {
-      name: '张明',
-      avatar: '张',
-      position: '前端开发工程师',
-      experience: '5年',
-      education: '本科',
-      status: '在职-考虑机会',
-      phone: '138****8888',
-      email: 'zhangming@email.com'
-    }
+    userInfo: getStoredAccountUser(),
+    userSession: getEntrySession()
   },
-  onLaunch() {
-    wx.login({
-      success: res => {
-        console.log(res.code)
-      },
-    })
+
+  onError(error) {
+    console.error('[app error]', error)
   },
+
+  onUnhandledRejection(event) {
+    console.error('[app unhandled rejection]', event)
+  }
 })

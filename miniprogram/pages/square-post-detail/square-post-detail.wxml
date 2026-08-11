@@ -1,0 +1,23 @@
+<view class="detail-page">
+  <view class="detail-loading" wx:if="{{loading}}">正在加载官方信息</view>
+
+  <view class="detail-state" wx:if="{{!loading && !post}}">
+    <text>{{errorMessage}}</text>
+    <text class="detail-retry" wx:if="{{!notFound}}" bindtap="onRetryTap">重试</text>
+  </view>
+
+  <view class="detail-content" wx:if="{{!loading && post}}">
+    <view class="detail-title-line">
+      <text class="pin-label" wx:if="{{post.pinned}}">置顶</text>
+      <text class="detail-title">{{post.title}}</text>
+    </view>
+    <text class="detail-meta">{{post.publisherName}} · {{post.displayTime}}</text>
+    <text class="post-content">{{post.content}}</text>
+
+    <view class="detail-images" wx:if="{{post.imageUrls.length > 0}}">
+      <view class="image-frame" wx:for="{{post.imageUrls}}" wx:key="*this">
+        <image class="detail-image" src="{{item}}" mode="aspectFill" />
+      </view>
+    </view>
+  </view>
+</view>

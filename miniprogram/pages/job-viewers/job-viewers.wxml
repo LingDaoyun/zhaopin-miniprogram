@@ -1,0 +1,51 @@
+<view class="viewers-page">
+  <view class="page-hero">
+    <text class="hero-title">岗位浏览</text>
+    <text class="hero-desc">展示已登录求职者进入岗位详情的最近浏览记录。</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty-card card">
+    <text>正在加载...</text>
+  </view>
+
+  <view wx:elif="{{viewers.length === 0}}" class="empty-card card">
+    <text class="empty-title">暂时没有浏览记录</text>
+    <text class="empty-desc">有求职者登录后进入岗位详情，这里会显示他的求职资料。</text>
+  </view>
+
+  <view wx:else class="viewer-list">
+    <view class="viewer-card card" wx:for="{{viewers}}" wx:key="viewerUserId">
+      <view class="viewer-avatar">
+        <image
+          wx:if="{{item.avatarUrl}}"
+          class="viewer-avatar-image"
+          src="{{item.avatarUrl}}"
+          mode="aspectFill"
+          data-user-id="{{item.viewerUserId}}"
+          binderror="onAvatarError"
+        />
+        <text wx:else>{{item.avatarText}}</text>
+      </view>
+      <view class="viewer-content">
+        <view class="viewer-main">
+          <view class="viewer-identity">
+            <text class="viewer-name">{{item.viewerName}}</text>
+            <text class="viewer-gender" wx:if="{{item.viewerGenderText}}">{{item.viewerGenderText}}</text>
+          </view>
+          <text class="viewer-time">{{item.viewedAtText}}</text>
+        </view>
+        <view class="phone-row">
+          <text class="phone-number" wx:if="{{item.revealedPhone}}">{{item.revealedPhone}}</text>
+          <button
+            wx:else
+            class="phone-action"
+            loading="{{item.phoneLoading}}"
+            disabled="{{item.phoneLoading}}"
+            data-user-id="{{item.viewerUserId}}"
+            bindtap="onRevealPhoneTap"
+          >{{item.phoneLoading ? '正在查看' : '查看手机号'}}</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

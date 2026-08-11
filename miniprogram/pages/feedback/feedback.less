@@ -1,0 +1,302 @@
+.feedback-page {
+  min-height: 100vh;
+  padding: 28rpx;
+  background: #FFF7E8;
+}
+
+.feedback-hero {
+  padding: 8rpx 0 22rpx;
+}
+
+.feedback-title {
+  display: block;
+  color: #263238;
+  font-size: 42rpx;
+  font-weight: 900;
+}
+
+.feedback-subtitle {
+  display: block;
+  margin-top: 10rpx;
+  color: #6D6256;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.feedback-form {
+  margin-bottom: 20rpx;
+  padding: 26rpx;
+  border: 1rpx solid #FFE0B8;
+  border-radius: 18rpx;
+  background: #FFFFFF;
+}
+
+.feedback-input,
+.feedback-textarea {
+  width: 100%;
+  margin-top: 18rpx;
+  padding: 18rpx;
+  box-sizing: border-box;
+  border-radius: 14rpx;
+  background: #F8FBF7;
+  color: #263238;
+  font-size: 27rpx;
+}
+
+.feedback-input {
+  height: 72rpx;
+}
+
+.feedback-textarea {
+  min-height: 180rpx;
+  line-height: 1.5;
+}
+
+.feedback-submit {
+  height: 78rpx;
+  margin-top: 18rpx;
+  border-radius: 16rpx;
+  background: #18B892;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 900;
+  line-height: 78rpx;
+}
+
+.feedback-submit::after {
+  border: 0;
+}
+
+.feedback-card-title {
+  display: block;
+  color: #263238;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.admin-wechat-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  margin-bottom: 20rpx;
+  padding: 26rpx;
+  border: 1rpx solid #FFE0B8;
+  border-radius: 18rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 24rpx rgba(255, 137, 52, 0.08);
+}
+
+.admin-wechat-info {
+  min-width: 0;
+}
+
+.admin-wechat-tip {
+  display: block;
+  margin-top: 10rpx;
+  color: #6D6256;
+  font-size: 24rpx;
+}
+
+.admin-wechat-qr {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 168rpx;
+  height: 168rpx;
+  overflow: hidden;
+  border: 2rpx dashed #B7F0DF;
+  border-radius: 16rpx;
+  background: #F8FBF7;
+  color: #8A8F8A;
+  font-size: 24rpx;
+}
+
+.admin-wechat-qr image {
+  width: 100%;
+  height: 100%;
+}
+
+.feedback-results {
+  padding: 26rpx;
+  border: 1rpx solid #FFE0B8;
+  border-radius: 18rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 24rpx rgba(255, 137, 52, 0.1);
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.result-loading {
+  color: #8A8F8A;
+  font-size: 24rpx;
+}
+
+.result-empty {
+  margin-top: 18rpx;
+  padding: 28rpx 20rpx;
+  border-radius: 14rpx;
+  background: #F8FBF7;
+  color: #8A8F8A;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.result-card {
+  margin-top: 18rpx;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  background: #F8FBF7;
+}
+
+.result-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.result-status {
+  flex-shrink: 0;
+  padding: 6rpx 12rpx;
+  border-radius: 999rpx;
+  background: #E8FFF7;
+  color: #0E9F7C;
+  font-size: 22rpx;
+  font-weight: 900;
+}
+
+.result-time {
+  min-width: 0;
+  overflow: hidden;
+  color: #8A8F8A;
+  font-size: 22rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-content {
+  display: block;
+  margin-top: 14rpx;
+  color: #263238;
+  font-size: 27rpx;
+  line-height: 1.45;
+}
+
+.result-text {
+  margin-top: 14rpx;
+  padding: 16rpx;
+  border-radius: 14rpx;
+  background: #FFF7E8;
+  color: #6D6256;
+  font-size: 25rpx;
+  line-height: 1.45;
+}
+
+/* flat override */
+.feedback-page {
+  background:
+    radial-gradient(circle at 86% 0%, rgba(22, 199, 132, 0.12), transparent 220rpx),
+    linear-gradient(180deg, #f5f8fc 0%, #eef3f8 100%);
+}
+
+.feedback-title,
+.feedback-card-title {
+  color: #122033;
+}
+
+.feedback-subtitle,
+.admin-wechat-tip,
+.result-loading,
+.result-empty,
+.result-time {
+  color: #8a94a3;
+}
+
+.feedback-form,
+.admin-wechat-card,
+.feedback-results {
+  border-color: rgba(15, 23, 42, 0.07);
+  box-shadow: none;
+}
+
+.feedback-input,
+.feedback-textarea,
+.result-card,
+.result-empty {
+  background: #f6f9fc;
+  color: #122033;
+}
+
+.feedback-submit {
+  background: linear-gradient(135deg, #16c784 0%, #2d6ee0 100%);
+}
+
+.admin-wechat-qr,
+.empty-icon {
+  background: #f6f9fc;
+  border-color: rgba(22, 199, 132, 0.18);
+}
+
+.result-status {
+  background: rgba(22, 199, 132, 0.1);
+  color: #0b8f65;
+}
+
+.result-text {
+  background: rgba(255, 107, 26, 0.08);
+  color: #667085;
+}
+
+
+/* flat override */
+.feedback-page {
+  background:
+    radial-gradient(circle at 86% 0%, rgba(22, 199, 132, 0.12), transparent 220rpx),
+    linear-gradient(180deg, #f5f8fc 0%, #eef3f8 100%);
+}
+.feedback-title,
+.feedback-card-title {
+  color: #122033;
+}
+.feedback-subtitle,
+.admin-wechat-tip,
+.result-loading,
+.result-empty,
+.result-time,
+.result-text {
+  color: #667085;
+}
+.feedback-form,
+.admin-wechat-card,
+.feedback-results {
+  border-color: rgba(15, 23, 42, 0.07);
+  box-shadow: none;
+}
+.feedback-input,
+.feedback-textarea,
+.result-card,
+.result-empty {
+  background: #f6f9fc;
+  color: #122033;
+}
+.feedback-submit {
+  background: linear-gradient(135deg, #16c784 0%, #2d6ee0 100%);
+}
+.admin-wechat-qr,
+.empty-icon {
+  background: #f6f9fc;
+  border-color: rgba(22, 199, 132, 0.18);
+}
+.result-status {
+  background: rgba(22, 199, 132, 0.1);
+  color: #0b8f65;
+}
+.result-text {
+  background: rgba(255, 107, 26, 0.08);
+}

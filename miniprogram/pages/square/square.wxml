@@ -1,0 +1,42 @@
+<view class="square-page">
+  <view class="official-section">
+    <view class="official-list" wx:if="{{officialPosts.length > 0}}">
+      <view
+        class="official-row"
+        wx:for="{{officialPosts}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onOfficialPostTap"
+      >
+        <view class="official-main">
+          <view class="official-title-line">
+            <text class="pin-label" wx:if="{{item.pinned}}">置顶</text>
+            <text class="official-title">{{item.title}}</text>
+          </view>
+          <text class="official-summary ellipsis-2">{{item.content}}</text>
+          <text class="official-meta">{{item.publisherName}} · {{item.displayTime}}</text>
+        </view>
+        <image
+          wx:if="{{item.imageUrls.length > 0}}"
+          class="official-thumb"
+          src="{{item.imageUrls[0]}}"
+          mode="aspectFill"
+        />
+      </view>
+    </view>
+
+    <view class="official-state" wx:if="{{officialLoading}}">正在加载广场信息</view>
+    <view class="official-state" wx:if="{{!officialLoading && officialError}}">
+      <text>广场信息加载失败</text>
+      <text class="retry-link" bindtap="onOfficialRetryTap">重试</text>
+    </view>
+    <view class="official-state official-empty" wx:if="{{!officialLoading && !officialError && officialPosts.length === 0}}">
+      <view class="official-empty-mark">
+        <view class="official-empty-line official-empty-line-top"></view>
+        <view class="official-empty-line official-empty-line-bottom"></view>
+      </view>
+      <text class="official-state-title">暂时没有广场消息</text>
+      <text class="official-state-desc">本地招聘会、政策提醒和用工信息会显示在这里</text>
+    </view>
+  </view>
+</view>

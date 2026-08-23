@@ -21,7 +21,7 @@ import {
 } from '../../utils/candidate-profile-api'
 import { fetchRecruiterJobStats, fetchRecruiterMembers } from '../../utils/recruiter-api'
 import { fetchMyApplications, fetchRecruiterApplications } from '../../utils/recruitment-api'
-import { fetchMiniprogramJobContactHistory, fetchMiniprogramJobFavorites } from '../../utils/jobs-api'
+import { fetchMiniprogramDisplaySettings, fetchMiniprogramJobContactHistory, fetchMiniprogramJobFavorites } from '../../utils/jobs-api'
 import { buildCandidateActivityCounts } from '../../utils/candidate-activity'
 import { AsyncRequestGate, createAsyncRequestGate } from '../../utils/async-request-gate'
 import { checkRecruiterJobPublishCapacity, showRecruiterJobPublishLimit } from '../../utils/recruiter-publish-guard'
@@ -203,6 +203,8 @@ Page({
     completionDismissed: false,
     completionForm: createDefaultCompletionForm(),
     completionSkillOptions: buildSkillOptions(),
+    // 意向地区未手动选择过时，按后台小程序设置的默认地区展示
+    defaultExpectedRegion: '',
     ageOptions,
     genderOptions,
     currentStatusOptions,
@@ -220,6 +222,20 @@ Page({
       this.setData({ userInfo: app.globalData.userInfo })
     }
     this.applyEntryMode()
+    this.loadDefaultExpectedRegion()
+  },
+
+  async loadDefaultExpectedRegion() {
+    try {
+      const settings = await fetchMiniprogramDisplaySettings()
+      const chain = [settings?.provinceName, settings?.cityName, settings?.districtName]
+        .filter(Boolean)
+        .join(' ')
+        .trim()
+      this.setData({ defaultExpectedRegion: chain || settings?.defaultRegionName || '' })
+    } catch {
+      this.setData({ defaultExpectedRegion: '' })
+    }
   },
 
   onShow() {
@@ -873,7 +889,7 @@ Page({
       expectedPosition: expectedPositionIndex === expectedPositionOptions.length - 1 ? '其他' : existingPosition,
       expectedPositionIndex,
       customPosition: expectedPositionIndex === expectedPositionOptions.length - 1 ? existingPosition : '',
-      expectedCity: intention?.expectedCity || basic?.city || '',
+      expectedCity: intention?.expectedCity || '',
       jobType,
       jobTypeIndex,
       customSkills,
@@ -930,7 +946,7 @@ Page({
       city: form.city.trim(),
       currentStatus: form.currentStatus,
       expectedPosition: this.resolveExpectedPosition(),
-      expectedCity: (form.expectedCity || form.city).trim(),
+      expectedCity: (form.expectedCity || '').trim(),
       jobType: form.jobType,
       skills: this.resolveSkills(),
       selfEvaluation: form.selfEvaluation.trim(),

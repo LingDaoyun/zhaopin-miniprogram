@@ -6,6 +6,7 @@ import {
 import {
   CountyRegion,
   JobView,
+  MiniprogramDisplaySettings,
   excludeVipJobViews,
   fetchMiniprogramDisplaySettings,
   fetchMiniprogramJobs,
@@ -38,6 +39,18 @@ type ProtectedJobsAction = 'expectation'
 
 let searchDebounceTimer: ReturnType<typeof setTimeout> | undefined
 let jobListRequestSeq = 0
+let cachedDisplaySettings: MiniprogramDisplaySettings | undefined
+
+/** 后台小程序设置的默认地区（任意层级）；求职期望未配置意向地区时按它展示 */
+async function loadDisplaySettingsOnce(): Promise<MiniprogramDisplaySettings | undefined> {
+  if (cachedDisplaySettings) return cachedDisplaySettings
+  try {
+    cachedDisplaySettings = await fetchMiniprogramDisplaySettings()
+    return cachedDisplaySettings
+  } catch {
+    return undefined
+  }
+}
 
 function isCandidateAccount(session = getEntrySession()): boolean {
   return isAccountLoggedIn(session) && session.entryMode === 'candidate' && session.role === 'CANDIDATE'
@@ -139,11 +152,11 @@ Page({
     try {
       const regions = await fetchMiniprogramRegionTree()
       const countyRegions = flattenCountyRegions(regions)
-      const selectedCounty = await this.resolveInitialCounty(countyRegions)
+      const initial = await this.resolveInitialRegion(countyRegions)
       this.setData({
-        selectedRegionCode: selectedCounty?.code || '',
-        city: selectedCounty?.name || '全部地区',
-        regionOptions: countyRegions
+        selectedRegionCode: initial.code,
+        city: initial.label || '全部地区',
+        regionOptions: initial.options
       })
       await this.loadExpectationSummary()
       await this.refreshJobFeeds()
@@ -180,30 +193,55 @@ Page({
     }
   },
 
-  async resolveInitialCounty(countyRegions: CountyRegion[]): Promise<CountyRegion | undefined> {
-    let defaultRegionCode = ''
+  /**
+   * 初始地区支持三种粒度：后台默认地区可以是省/市/区县。
+   * 省/市级时按范围检索（后端按编码前缀匹配），地区面板顶部追加“XX全部”项方便切回整范围。
+   */
+  async resolveInitialRegion(countyRegions: CountyRegion[]): Promise<{ code: string; label: string; options: CountyRegion[] }> {
+    let settings: MiniprogramDisplaySettings | undefined
     try {
-      const settings = await fetchMiniprogramDisplaySettings()
-      defaultRegionCode = settings.defaultRegionCode || ''
+      settings = await fetchMiniprogramDisplaySettings()
     } catch {
-      defaultRegionCode = ''
+      settings = undefined
     }
 
-    if (defaultRegionCode) {
-      const preferredCounty = countyRegions.find(item => item.code === defaultRegionCode)
-      if (preferredCounty) return preferredCounty
+    const defaultCode = settings?.defaultRegionCode || ''
+    if (defaultCode) {
+      const preferredCounty = countyRegions.find(item => item.code === defaultCode)
+      if (preferredCounty) {
+        return { code: preferredCounty.code, label: preferredCounty.name, options: countyRegions }
+      }
+      const level = settings?.regionLevel
+      if (level === 1 || level === 2) {
+        const scopeName = settings?.defaultRegionName || defaultCode
+        const scopeEntry: CountyRegion = {
+          code: defaultCode,
+          name: scopeName,
+          cityName: settings?.cityName || '',
+          provinceName: settings?.provinceName || '',
+          label: `${scopeName}全部`
+        }
+        return { code: defaultCode, label: scopeName, options: [scopeEntry, ...countyRegions] }
+      }
     }
 
     try {
       const preview = await fetchMiniprogramJobs({ page: 1, pageSize: 1 })
       const firstJob = getPageRecords(preview)[0]
       const jobCounty = countyRegions.find(item => item.code === firstJob?.regionCode)
-      if (jobCounty) return jobCounty
+      if (jobCounty) return { code: jobCounty.code, label: jobCounty.name, options: countyRegions }
     } catch {
-      return countyRegions[0]
+      return this.firstCountySelection(countyRegions)
     }
 
-    return countyRegions[0]
+    return this.firstCountySelection(countyRegions)
+  },
+
+  firstCountySelection(countyRegions: CountyRegion[]): { code: string; label: string; options: CountyRegion[] } {
+    const first = countyRegions[0]
+    return first
+      ? { code: first.code, label: first.name, options: countyRegions }
+      : { code: '', label: '全部地区', options: countyRegions }
   },
 
   async loadJobs(reset: boolean) {
@@ -278,12 +316,14 @@ Page({
 
   async loadExpectationSummary() {
     const session = getEntrySession()
+    // 意向地区没配置时按后台默认地区展示
+    const defaultRegionName = (await loadDisplaySettingsOnce())?.defaultRegionName || ''
     if (session.entryMode !== 'candidate' || !isAccountLoggedIn(session)) {
       const nextKeyword = ''
       const previousKeyword = this.data.recommendationKeyword
       this.setData({
         expectationTitle: '选择求职期望',
-        expectationSummary: '登录后添加，首页优先推荐',
+        expectationSummary: [defaultRegionName, '登录后添加意向职位，首页优先推荐'].filter(Boolean).join(' · '),
         expectationActionText: '立即添加',
         expectationPositionIndex: 0,
         recommendationKeyword: nextKeyword
@@ -296,7 +336,7 @@ Page({
     try {
       const completion = await fetchCandidateProfileCompletion()
       const expectedPosition = resolveExpectationPosition(completion?.intention?.expectedPosition)
-      const expectedCity = (completion?.intention?.expectedCity || completion?.basic?.city || '').trim()
+      const expectedCity = (completion?.intention?.expectedCity || '').trim() || defaultRegionName
       const jobType = formatJobTypeLabel(completion?.intention?.jobType)
       const summaryParts = [expectedCity, jobType].filter(Boolean)
       const nextKeyword = expectedPosition || ''
@@ -305,7 +345,7 @@ Page({
         expectationTitle: expectedPosition || '选择求职期望',
         expectationSummary: expectedPosition
           ? [summaryParts.join(' · '), '首页会优先推荐这个岗位'].filter(Boolean).join(' · ')
-          : '添加期望职位后，首页会优先推荐',
+          : [defaultRegionName, '添加期望职位后，首页会优先推荐'].filter(Boolean).join(' · '),
         expectationActionText: expectedPosition ? '修改期望' : '立即添加',
         expectationPositionIndex: getExpectationPositionIndex(expectedPosition),
         recommendationKeyword: nextKeyword
@@ -318,7 +358,7 @@ Page({
       const previousKeyword = this.data.recommendationKeyword
       this.setData({
         expectationTitle: '选择求职期望',
-        expectationSummary: '登录后添加，首页优先推荐',
+        expectationSummary: [defaultRegionName, '登录后添加意向职位，首页优先推荐'].filter(Boolean).join(' · '),
         expectationActionText: '立即添加',
         expectationPositionIndex: 0,
         recommendationKeyword: nextKeyword

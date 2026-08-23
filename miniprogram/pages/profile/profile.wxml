@@ -141,7 +141,7 @@
 
       <picker class="field" mode="region" bindchange="onCompletionExpectedCityChange">
         <text class="field-label">意向地区</text>
-        <view class="select-value">{{completionForm.expectedCity || completionForm.city || '请选择省市区'}}</view>
+        <view class="select-value">{{completionForm.expectedCity || defaultExpectedRegion || '请选择省市区'}}</view>
       </picker>
 
       <picker class="field" range="{{jobTypeOptions}}" value="{{completionForm.jobTypeIndex}}" data-field="jobType" bindchange="onCompletionPickerChange">

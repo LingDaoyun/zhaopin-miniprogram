@@ -89,6 +89,11 @@ export interface MiniprogramDisplaySettings {
   defaultRegionName?: string
   defaultCityCode?: string
   defaultCityName?: string
+  /** 默认地区层级：1-省 2-市 3-区县；省/市级时岗位检索按范围匹配 */
+  regionLevel?: number
+  provinceName?: string
+  cityName?: string
+  districtName?: string
 }
 
 export interface RecruiterView {
